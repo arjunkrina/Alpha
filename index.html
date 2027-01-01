@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alpha AI — Multi-Source Knowledge Chatbot</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script async src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script async src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjs@13.0.3/lib/browser/math.js"></script>
+  <style>
+
+    /* ====== Embedded Self-Contained CSS (Zero CDN Dependency) ====== */
+    *, ::before, ::after {
+      box-sizing: border-box;
+      border-width: 0;
+      border-style: solid;
+      border-color: #1e293b;
+    }
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      font-family: 'Inter', 'Noto Sans Kannada', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    body {
+      margin: 0;
+      line-height: inherit;
+      color: #f1f5f9;
+      background-color: #0b0f17;
+    }
+    h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; margin: 0; }
+    p, blockquote, ul, ol, pre, figure { margin: 0; }
+    ul, ol { list-style: none; padding: 0; }
+    a { color: inherit; text-decoration: inherit; }
+    button, input, optgroup, select, textarea {
+      font-family: inherit;
+      font-size: 100%;
+      font-weight: inherit;
+      line-height: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      margin: 0;
+      padding: 0;
+      background-color: transparent;
+    }
+    button, select { text-transform: none; }
+    button, [type='button'], [type='reset'], [type='submit'] {
+      -webkit-appearance: button;
+      appearance: button;
+      cursor: pointer;
+    }
+    button:disabled { cursor: not-allowed; }
+    textarea { resize: vertical; }
+    img, svg, video, canvas, audio, iframe { display: block; vertical-align: middle; }
+    img, video { max-width: 100%; height: auto; }
+    svg { flex-shrink: 0; }
+    [hidden] { display: none; }
+
+    /* Display & Layout */
+    .block { display: block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .inset-0 { inset: 0px; }
+    .inset-y-0 { top: 0px; bottom: 0px; }
+    .left-0 { left: 0px; }
+    .left-3 { left: 0.75rem; }
+    .left-1\/2 { left: 50%; }
+    .right-2 { right: 0.5rem; }
+    .right-2\.5 { right: 0.625rem; }
+    .top-1\/2 { top: 50%; }
+    .bottom-2 { bottom: 0.5rem; }
+    .bottom-24 { bottom: 6rem; }
+    .z-20 { z-index: 20; }
+    .z-30 { z-index: 30; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+
+    /* Flexbox & Grid */
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+
+    /* Gaps */
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+
+    /* Space Y */
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+    .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+
+    /* Sizing */
+    .w-1\.5 { width: 0.375rem; }
+    .w-3 { width: 0.75rem; }
+    .w-3\.5 { width: 0.875rem; }
+    .w-4 { width: 1rem; }
+    .w-7 { width: 1.75rem; }
+    .w-8 { width: 2rem; }
+    .w-9 { width: 2.25rem; }
+    .w-10 { width: 2.5rem; }
+    .w-16 { width: 4rem; }
+    .w-24 { width: 6rem; }
+    .w-72 { width: 18rem; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0px; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-xl { max-width: 36rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-\[85\%\] { max-width: 85%; }
+
+    .h-1\.5 { height: 0.375rem; }
+    .h-3 { height: 0.75rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-4 { height: 1rem; }
+    .h-7 { height: 1.75rem; }
+    .h-8 { height: 2rem; }
+    .h-9 { height: 2.25rem; }
+    .h-10 { height: 2.5rem; }
+    .h-14 { height: 3.5rem; }
+    .h-16 { height: 4rem; }
+    .h-full { height: 100%; }
+    .h-screen { height: 100vh; height: 100dvh; }
+    .min-h-0 { min-height: 0px; }
+    .max-h-40 { max-height: 10rem; }
+    .max-h-\[90vh\] { max-height: 90vh; }
+    .aspect-video { aspect-ratio: 16 / 9; }
+    .object-cover { object-fit: cover; }
+
+    /* Overflow */
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .resize-none { resize: none; }
+
+    /* Spacing / Padding / Margin */
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-5 { margin-bottom: 1.25rem; }
+    .mb-7 { margin-bottom: 1.75rem; }
+    .ml-0\.5 { margin-left: 0.125rem; }
+    .ml-1 { margin-left: 0.25rem; }
+    .mr-1 { margin-right: 0.25rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+
+    .p-2 { padding: 0.5rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pl-3 { padding-left: 0.75rem; }
+    .pl-4 { padding-left: 1rem; }
+    .pl-8 { padding-left: 2rem; }
+    .pr-3 { padding-right: 0.75rem; }
+    .pr-10 { padding-right: 2.5rem; }
+    .pr-24 { padding-right: 6rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-1\.5 { padding-top: 0.375rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-4 { padding-top: 1rem; }
+
+    /* Typography */
+    .font-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .text-\[10px\] { font-size: 10px; line-height: 1.35; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.4; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .leading-relaxed { line-height: 1.625; }
+    .leading-snug { line-height: 1.375; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .uppercase { text-transform: uppercase; }
+    .underline { text-decoration-line: underline; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .whitespace-pre-wrap { white-space: pre-wrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .line-clamp-1 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
+    .line-clamp-2 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+
+    /* Text Colors */
+    .text-white { color: #ffffff; }
+    .text-slate-100 { color: #f1f5f9; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-indigo-300 { color: #a5b4fc; }
+    .text-indigo-400 { color: #818cf8; }
+    .text-cyan-300 { color: #67e8f9; }
+    .text-cyan-400 { color: #22d3ee; }
+    .text-emerald-200 { color: #a7f3d0; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-emerald-400 { color: #34d399; }
+    .text-amber-400 { color: #fbbf24; }
+    .text-rose-300 { color: #fda4af; }
+    .text-rose-400 { color: #fb7185; }
+    .placeholder-slate-500::placeholder { color: #64748b; opacity: 1; }
+    .accent-indigo-500 { accent-color: #6366f1; }
+    .fill-current { fill: currentColor; }
+
+    /* Background Colors */
+    .bg-transparent { background-color: transparent; }
+    .bg-black { background-color: #000000; }
+    .bg-black\/60 { background-color: rgba(0, 0, 0, 0.60); }
+    .bg-black\/70 { background-color: rgba(0, 0, 0, 0.70); }
+    .bg-obsidian-950 { background-color: #070a10; }
+    .bg-obsidian-950\/95 { background-color: rgba(7, 10, 16, 0.95); }
+    .bg-obsidian-900 { background-color: #0b0f17; }
+    .bg-obsidian-900\/75 { background-color: rgba(11, 15, 23, 0.75); }
+    .bg-obsidian-850 { background-color: #101622; }
+    .bg-obsidian-850\/65 { background-color: rgba(16, 22, 34, 0.65); }
+    .bg-obsidian-850\/90 { background-color: rgba(16, 22, 34, 0.90); }
+    .bg-obsidian-800 { background-color: #151d2e; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-900\/95 { background-color: rgba(15, 23, 42, 0.95); }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-800\/50 { background-color: rgba(30, 41, 59, 0.50); }
+    .bg-slate-800\/70 { background-color: rgba(30, 41, 59, 0.70); }
+    .bg-cyan-400 { background-color: #22d3ee; }
+    .bg-emerald-400 { background-color: #34d399; }
+    .bg-emerald-500\/10 { background-color: rgba(16, 185, 129, 0.10); }
+    .bg-emerald-500\/15 { background-color: rgba(16, 185, 129, 0.15); }
+    .bg-indigo-500\/20 { background-color: rgba(99, 102, 241, 0.20); }
+    .bg-rose-500\/15 { background-color: rgba(244, 63, 94, 0.15); }
+    .bg-rose-600 { background-color: #e11d48; }
+    .bg-rose-600\/95 { background-color: rgba(225, 29, 72, 0.95); }
+
+    /* Gradients */
+    .bg-gradient-to-br {
+      background-image: linear-gradient(to bottom right, var(--tw-gradient-from, transparent), var(--tw-gradient-stops, var(--tw-gradient-to, transparent)));
+    }
+    .bg-gradient-to-r {
+      background-image: linear-gradient(to right, var(--tw-gradient-from, transparent), var(--tw-gradient-stops, var(--tw-gradient-to, transparent)));
+    }
+    .bg-gradient-to-t {
+      background-image: linear-gradient(to top, var(--tw-gradient-from, transparent), var(--tw-gradient-stops, var(--tw-gradient-to, transparent)));
+    }
+    .from-indigo-500 { --tw-gradient-from: #6366f1; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent); }
+    .from-indigo-600 { --tw-gradient-from: #4f46e5; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent); }
+    .from-indigo-600\/90 { --tw-gradient-from: rgba(79, 70, 229, 0.90); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent); }
+    .from-obsidian-950 { --tw-gradient-from: #070a10; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent); }
+    .from-rose-950 { --tw-gradient-from: #4c0519; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, transparent); }
+    .via-obsidian-900\/95 { --tw-gradient-via: rgba(11, 15, 23, 0.95); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to, transparent); }
+    .via-violet-500 { --tw-gradient-via: #8b5cf6; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to, transparent); }
+    .to-cyan-400 { --tw-gradient-to: #22d3ee; }
+    .to-cyan-600 { --tw-gradient-to: #0891b2; }
+    .to-indigo-700\/90 { --tw-gradient-to: rgba(67, 56, 202, 0.90); }
+    .to-slate-900 { --tw-gradient-to: #0f172a; }
+    .to-transparent { --tw-gradient-to: transparent; }
+
+    /* Borders & Radius */
+    .border { border-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-r { border-right-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-emerald-500\/25 { border-color: rgba(16, 185, 129, 0.25); }
+    .border-emerald-500\/30 { border-color: rgba(16, 185, 129, 0.30); }
+    .border-rose-500\/30 { border-color: rgba(244, 63, 94, 0.30); }
+    .border-slate-600 { border-color: #475569; }
+    .border-slate-700 { border-color: #334155; }
+    .border-slate-700\/60 { border-color: rgba(51, 65, 85, 0.60); }
+    .border-slate-700\/70 { border-color: rgba(51, 65, 85, 0.70); }
+    .border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.80); }
+    .border-slate-800 { border-color: #1e293b; }
+    .border-slate-800\/70 { border-color: rgba(30, 41, 59, 0.70); }
+    .border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.80); }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-tl-md { border-top-left-radius: 0.375rem; }
+    .rounded-tr-md { border-top-right-radius: 0.375rem; }
+
+    /* Shadows & Filters */
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.25), 0 2px 4px -2px rgba(0,0,0,0.2); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.35), 0 4px 6px -4px rgba(0,0,0,0.25); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.55); }
+    .shadow-black\/40 { box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.40); }
+    .shadow-indigo-500\/20 { box-shadow: 0 4px 14px -2px rgba(99, 102, 241, 0.25); }
+    .shadow-indigo-500\/25 { box-shadow: 0 8px 20px -4px rgba(99, 102, 241, 0.30); }
+    .shadow-indigo-950\/30 { box-shadow: 0 6px 16px -4px rgba(30, 27, 75, 0.40); }
+    .shadow-indigo-950\/40 { box-shadow: 0 8px 20px -4px rgba(30, 27, 75, 0.50); }
+    .shadow-indigo-950\/50 { box-shadow: 0 10px 25px -5px rgba(30, 27, 75, 0.60); }
+
+    .backdrop-blur-xs { -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+    .backdrop-blur-sm { -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+    .backdrop-blur-md { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+
+    /* Transforms, Opacity & Transitions */
+    .opacity-0 { opacity: 0; }
+    .opacity-80 { opacity: 0.8; }
+    .opacity-100 { opacity: 1; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+    .transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .duration-200 { transition-duration: 200ms; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .-translate-y-1\/2 { transform: translateY(-50%); }
+    .-translate-x-full { transform: translateX(-100%); }
+    .translate-y-0 { transform: translateY(0px); }
+    .translate-y-2 { transform: translateY(0.5rem); }
+    .active\:scale-\[0\.98\]:active { transform: scale(0.98); }
+
+    /* Interactive States */
+    .hover\:bg-obsidian-800:hover { background-color: #151d2e; }
+    .hover\:bg-rose-500:hover { background-color: #f43f5e; }
+    .hover\:bg-rose-500\/10:hover { background-color: rgba(244, 63, 94, 0.10); }
+    .hover\:bg-slate-700:hover { background-color: #334155; }
+    .hover\:bg-slate-800:hover { background-color: #1e293b; }
+    .hover\:bg-slate-800\/80:hover { background-color: rgba(30, 41, 59, 0.80); }
+    .hover\:border-indigo-500\/50:hover { border-color: rgba(99, 102, 241, 0.50); }
+    .hover\:from-indigo-500:hover { --tw-gradient-from: #6366f1; }
+    .hover\:to-cyan-500:hover { --tw-gradient-to: #06b6d4; }
+    .hover\:text-rose-200:hover { color: #fecdd3; }
+    .hover\:text-rose-400:hover { color: #fb7185; }
+    .hover\:text-white:hover { color: #ffffff; }
+    .group:hover .group-hover\:text-white { color: #ffffff; }
+
+    .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+    .focus\:border-cyan-500:focus { border-color: #06b6d4; }
+    .focus\:border-indigo-500:focus { border-color: #6366f1; }
+    .focus\:border-indigo-500\/70:focus { border-color: rgba(99, 102, 241, 0.70); }
+    .focus-within\:border-indigo-500\/80:focus-within { border-color: rgba(99, 102, 241, 0.80); }
+    .focus-within\:ring-2:focus-within { box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.25); }
+    .focus-within\:ring-indigo-500\/20:focus-within { box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.20); }
+    .disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+    .disabled\:opacity-40:disabled { opacity: 0.4; }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:flex { display: flex; }
+      .sm\:inline { display: inline; }
+      .sm\:inline-flex { display: inline-flex; }
+      .sm\:hidden { display: none; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:max-w-\[75\%\] { max-width: 75%; }
+      .sm\:pt-3 { padding-top: 0.75rem; }
+      .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-12 { padding-top: 3rem; padding-bottom: 3rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+      .sm\:text-\[15px\] { font-size: 15px; line-height: 1.45; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:hidden { display: none; }
+      .lg\:static { position: static; }
+      .lg\:translate-x-0 { transform: translateX(0px); }
+    }
+
+    /* Hide scrollbar utility */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    :root {
+      color-scheme: dark;
+    }
+
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: #263349 transparent;
+    }
+    *::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    *::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    *::-webkit-scrollbar-thumb {
+      background-color: #263349;
+      border-radius: 9999px;
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background-color: #3b4f6e;
+    }
+
+    body {
+      background: radial-gradient(circle at 18% 0%, rgba(79, 70, 229, 0.14), transparent 38%),
+                  radial-gradient(circle at 86% 10%, rgba(6, 182, 212, 0.10), transparent 34%),
+                  #0b0f17;
+      font-family: 'Inter', 'Noto Sans Kannada', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Markdown Prose Styles */
+    .alpha-prose {
+      color: #e2e8f0;
+      font-size: 0.945rem;
+      line-height: 1.68;
+      word-break: break-word;
+    }
+    .alpha-prose h1, .alpha-prose h2, .alpha-prose h3, .alpha-prose h4 {
+      color: #f8fafc;
+      font-weight: 600;
+      margin-top: 1.25em;
+      margin-bottom: 0.45em;
+      line-height: 1.3;
+    }
+    .alpha-prose h1 { font-size: 1.35rem; }
+    .alpha-prose h2 { font-size: 1.15rem; border-bottom: 1px solid rgba(148,163,184,0.14); padding-bottom: 0.25rem; }
+    .alpha-prose h3 { font-size: 1.02rem; color: #c7d2fe; }
+    .alpha-prose p { margin: 0.55em 0; }
+    .alpha-prose ul, .alpha-prose ol { margin: 0.5em 0; padding-left: 1.35rem; }
+    .alpha-prose ul { list-style-type: disc; }
+    .alpha-prose ol { list-style-type: decimal; }
+    .alpha-prose li { margin: 0.28em 0; }
+    .alpha-prose a {
+      color: #67e8f9;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-color: rgba(103, 232, 249, 0.4);
+    }
+    .alpha-prose a:hover { color: #a5f3fc; }
+    .alpha-prose blockquote {
+      border-left: 3px solid #6366f1;
+      background: rgba(99, 102, 241, 0.08);
+      padding: 0.5rem 0.9rem;
+      margin: 0.7rem 0;
+      border-radius: 0 0.5rem 0.5rem 0;
+      color: #cbd5e1;
+    }
+    .alpha-prose table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8rem 0;
+      font-size: 0.86rem;
+      display: block;
+      overflow-x: auto;
+    }
+    .alpha-prose th, .alpha-prose td {
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 0.45rem 0.75rem;
+      text-align: left;
+      word-break: normal;
+      overflow-wrap: normal;
+      white-space: nowrap;
+    }
+    .alpha-prose th {
+      background: rgba(30, 41, 59, 0.8);
+      color: #f1f5f9;
+      font-weight: 600;
+    }
+    .alpha-prose code:not(pre code) {
+      background: rgba(30, 41, 59, 0.9);
+      color: #a5f3fc;
+      padding: 0.14rem 0.4rem;
+      border-radius: 0.35rem;
+      font-size: 0.84em;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .alpha-code-wrap {
+      position: relative;
+      margin: 0.85rem 0;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: #0d1117;
+    }
+    .alpha-code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.4rem 0.8rem;
+      background: rgba(30, 41, 59, 0.75);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-family: ui-monospace, monospace;
+    }
+    .alpha-code-wrap pre {
+      margin: 0;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      background: #0d1117 !important;
+    }
+    .alpha-code-wrap pre code {
+      background: transparent !important;
+      padding: 0 !important;
+    }
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.45rem 0;
+      margin: 0.6rem 0 !important;
+    }
+
+    @keyframes pulseDot {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .typing-dot {
+      animation: pulseDot 1.3s infinite ease-in-out both;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    @keyframes micPulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
+      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .mic-active {
+      background: #ef4444 !important;
+      color: #fff !important;
+      animation: micPulse 1.4s infinite;
+    }
+
+    .source-card {
+      transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease;
+    }
+    .source-card:hover {
+      transform: translateY(-1px);
+      border-color: rgba(99, 102, 241, 0.55);
+    }
+
+    .sidebar-transition {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), width 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="text-slate-100 h-screen overflow-hidden flex flex-col">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+  <div class="flex flex-1 min-h-0 relative">
+    <!-- Collapsible Chat History Sidebar -->
+    <aside id="sidebar" class="sidebar-transition fixed lg:static inset-y-0 left-0 z-40 w-72 bg-obsidian-950/95 border-r border-slate-800/80 flex flex-col shrink-0 -translate-x-full lg:translate-x-0">
+      <!-- Sidebar Top -->
+      <div class="p-3.5 border-b border-slate-800/80 flex items-center justify-between gap-2">
+        <button id="newChatBtn" class="flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white text-sm font-medium shadow-lg shadow-indigo-950/40 transition active:scale-[0.98]">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>New Chat</span>
+        </button>
+        <button id="closeSidebarMobile" title="Collapse sidebar" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/80 lg:hidden">
+          <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Search History -->
+      <div class="px-3 pt-3 pb-2">
+        <div class="relative">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="historySearch" type="text" placeholder="Search chats..." class="w-full pl-8 pr-3 py-1.5 rounded-lg bg-obsidian-850 border border-slate-800 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500/70" />
+        </div>
+      </div>
+
+      <!-- Chat List -->
+      <div id="chatList" class="flex-1 overflow-y-auto px-2.5 py-1 space-y-1"></div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-3 border-t border-slate-800/80 space-y-2 bg-obsidian-950">
+        <div class="flex items-center gap-1.5">
+          <button id="sidebarSettingsBtn" class="flex-1 flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition">
+            <i data-lucide="settings" class="w-3.5 h-3.5 text-indigo-400"></i>
+            <span>Settings &amp; API Keys</span>
+          </button>
+          <button id="clearAllChatsBtn" title="Clear all chats" class="p-2 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div class="px-2 pt-0.5 text-[11px] text-slate-500 flex items-center justify-between">
+          <span>Alpha AI</span>
+          <span>by Arjun Krishna GS</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0 h-full">
+      <!-- Top Header -->
+      <header class="h-14 shrink-0 px-3 sm:px-5 border-b border-slate-800/70 bg-obsidian-900/75 backdrop-blur-md flex items-center justify-between gap-3 z-20">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button id="toggleSidebarBtn" title="Toggle chat history" class="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 transition">
+            <i data-lucide="panel-left" class="w-4 h-4"></i>
+          </button>
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+              <span class="font-bold text-sm text-white tracking-tight">α</span>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h1 class="text-sm sm:text-base font-semibold tracking-tight text-white truncate">Alpha AI</h1>
+                <span id="providerBadge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span>Free Public Mode</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="headerNewChatBtn" title="New chat" class="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800/80 transition sm:hidden">
+            <i data-lucide="square-pen" class="w-4 h-4"></i>
+          </button>
+          <button id="exportChatBtn" title="Export current chat as Markdown" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-300 hover:text-white bg-slate-800/50 hover:bg-slate-800 border border-slate-700/60 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Export</span>
+          </button>
+          <button id="settingsBtn" title="Settings & API Keys" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium text-slate-200 hover:text-white bg-obsidian-800 hover:bg-slate-800 border border-slate-700/70 transition">
+            <i data-lucide="settings" class="w-3.5 h-3.5 text-cyan-400"></i>
+            <span class="hidden sm:inline">Settings</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Chat Scroll Area -->
+      <main id="chatScroll" class="flex-1 overflow-y-auto px-3 sm:px-6 py-5">
+        <div id="chatContainer" class="max-w-4xl mx-auto space-y-6">
+          <!-- Welcome / Empty State -->
+          <div id="welcomeState" class="py-6 sm:py-12 flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 flex items-center justify-center shadow-2xl shadow-indigo-500/25 mb-5">
+              <span class="text-3xl font-bold text-white">α</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white mb-2">Ask Alpha AI anything</h2>
+            <p class="text-sm text-slate-400 max-w-xl mb-7 leading-relaxed">
+              Live knowledge router pulling facts in parallel from Wikipedia, Open Library, Wikibooks, arXiv, Crossref, YouTube, DuckDuckGo, Free Dictionary, and Math.js—grounding every answer with clickable sources.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl text-left">
+              <button class="starter-btn p-3.5 rounded-2xl bg-obsidian-850/90 hover:bg-obsidian-800 border border-slate-800 hover:border-indigo-500/50 transition group">
+                <div class="flex items-center gap-2 text-xs font-medium text-cyan-400 mb-1">
+                  <i data-lucide="atom" class="w-3.5 h-3.5"></i>
+                  <span>Science + Textbook + Video</span>
+                </div>
+                <p class="text-sm text-slate-200 group-hover:text-white leading-snug">Explain Quantum Mechanics with textbook references and a YouTube lecture</p>
+              </button>
+
+              <button class="starter-btn p-3.5 rounded-2xl bg-obsidian-850/90 hover:bg-obsidian-800 border border-slate-800 hover:border-indigo-500/50 transition group">
+                <div class="flex items-center gap-2 text-xs font-medium text-indigo-400 mb-1">
+                  <i data-lucide="sigma" class="w-3.5 h-3.5"></i>
+                  <span>Math Engine + LaTeX</span>
+                </div>
+                <p class="text-sm text-slate-200 group-hover:text-white leading-snug">Solve x^2 - 5x + 6 = 0 step by step and evaluate sin(pi/4)^2 + cos(pi/4)^2</p>
+              </button>
+
+              <button class="starter-btn p-3.5 rounded-2xl bg-obsidian-850/90 hover:bg-obsidian-800 border border-slate-800 hover:border-indigo-500/50 transition group">
+                <div class="flex items-center gap-2 text-xs font-medium text-emerald-400 mb-1">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                  <span>arXiv Research Papers</span>
+                </div>
+                <p class="text-sm text-slate-200 group-hover:text-white leading-snug">Summarize recent research papers on transformer attention mechanisms</p>
+              </button>
+
+              <button class="starter-btn p-3.5 rounded-2xl bg-obsidian-850/90 hover:bg-obsidian-800 border border-slate-800 hover:border-indigo-500/50 transition group">
+                <div class="flex items-center gap-2 text-xs font-medium text-amber-400 mb-1">
+                  <i data-lucide="book-a" class="w-3.5 h-3.5"></i>
+                  <span>Dictionary &amp; Etymology</span>
+                </div>
+                <p class="text-sm text-slate-200 group-hover:text-white leading-snug">Define serendipity with phonetics, origin, and usage examples</p>
+              </button>
+            </div>
+          </div>
+
+          <!-- Messages inserted here -->
+          <div id="messagesList" class="space-y-6 hidden"></div>
+        </div>
+      </main>
+
+      <!-- Bottom Composer Dock -->
+      <footer class="shrink-0 px-3 sm:px-6 pb-3 pt-2 bg-gradient-to-t from-obsidian-950 via-obsidian-900/95 to-transparent">
+        <div class="max-w-4xl mx-auto">
+          <!-- Source Toggle Pills -->
+          <div id="sourcePills" class="flex items-center gap-1.5 overflow-x-auto pb-2 no-scrollbar">
+            <span class="text-[11px] font-medium text-slate-500 mr-1 shrink-0 hidden sm:inline">Sources:</span>
+            <button data-source="wikipedia" class="source-pill shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition">
+              <i data-lucide="globe" class="w-3 h-3"></i><span>Wikipedia</span>
+            </button>
+            <button data-source="books" class="source-pill shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition">
+              <i data-lucide="book-open" class="w-3 h-3"></i><span>Textbooks</span>
+            </button>
+            <button data-source="papers" class="source-pill shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition">
+              <i data-lucide="graduation-cap" class="w-3 h-3"></i><span>Research</span>
+            </button>
+            <button data-source="youtube" class="source-pill shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition">
+              <i data-lucide="play-circle" class="w-3 h-3"></i><span>YouTube</span>
+            </button>
+            <button data-source="web" class="source-pill shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition">
+              <i data-lucide="compass" class="w-3 h-3"></i><span>Web</span>
+            </button>
+            <button data-source="dictmath" class="source-pill shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition">
+              <i data-lucide="calculator" class="w-3 h-3"></i><span>Dict &amp; Math</span>
+            </button>
+          </div>
+
+          <!-- Input Box -->
+          <div class="relative rounded-2xl bg-obsidian-850 border border-slate-700/80 focus-within:border-indigo-500/80 focus-within:ring-2 focus-within:ring-indigo-500/20 shadow-2xl shadow-black/40 transition">
+            <textarea id="promptInput" rows="1" placeholder="Ask in English or ಕನ್ನಡ…" class="w-full bg-transparent text-slate-100 placeholder-slate-500 text-sm sm:text-[15px] leading-relaxed pl-4 pr-24 py-3.5 max-h-40 resize-none focus:outline-none"></textarea>
+            <div class="absolute right-2 bottom-2 flex items-center gap-1.5">
+              <button id="micBtn" title="Voice input (Web Speech API)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition">
+                <i data-lucide="mic" class="w-4 h-4"></i>
+              </button>
+              <button id="sendBtn" title="Send message" class="w-9 h-9 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white flex items-center justify-center shadow-lg shadow-indigo-950/50 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                <i data-lucide="arrow-up" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-1.5 px-1 flex items-center justify-between text-[11px] text-slate-500">
+            <span id="statusHint">Ready · Enter to send, Shift+Enter for new line</span>
+            <span id="voiceStatus" class="hidden text-rose-400 font-medium">Listening…</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[90vh] bg-obsidian-900 border border-slate-700/80 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="text-base font-semibold text-white">Alpha AI Settings</h2>
+            <p class="text-xs text-slate-400">Stored locally in your browser's localStorage — never sent elsewhere.</p>
+          </div>
+        </div>
+        <button id="closeSettingsBtn" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5 text-sm">
+        <!-- LLM Provider -->
+        <section class="space-y-3">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-indigo-300">Primary LLM Provider</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="providerSelect" class="block text-xs text-slate-400 mb-1">Provider</label>
+              <select id="providerSelect" class="w-full px-3 py-2 rounded-xl bg-obsidian-850 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500">
+                <option value="pollinations">Free Public Mode (Pollinations AI — No Key)</option>
+                <option value="gemini">Google Gemini API</option>
+                <option value="openrouter">OpenRouter</option>
+                <option value="groq">Groq</option>
+                <option value="openai">OpenAI</option>
+                <option value="custom">Custom OpenAI-Compatible Endpoint</option>
+              </select>
+            </div>
+            <div>
+              <label for="modelInput" class="block text-xs text-slate-400 mb-1">Model Name</label>
+              <input id="modelInput" type="text" placeholder="e.g. openai / gemini-2.5-flash" class="w-full px-3 py-2 rounded-xl bg-obsidian-850 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500" />
+            </div>
+          </div>
+
+          <div id="baseUrlWrap" class="hidden">
+            <label for="baseUrlInput" class="block text-xs text-slate-400 mb-1">Custom Base URL</label>
+            <input id="baseUrlInput" type="url" placeholder="https://api.example.com/v1" class="w-full px-3 py-2 rounded-xl bg-obsidian-850 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500" />
+          </div>
+
+          <div id="apiKeyWrap" class="hidden">
+            <label for="apiKeyInput" class="block text-xs text-slate-400 mb-1">API Key</label>
+            <div class="relative">
+              <input id="apiKeyInput" type="password" autocomplete="off" placeholder="Paste your API key here" class="w-full pl-3 pr-10 py-2 rounded-xl bg-obsidian-850 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500" />
+              <button type="button" id="toggleApiKeyVis" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="pollinationsNote" class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-200 leading-relaxed">
+            <strong>Out-of-the-box Free Mode:</strong> Alpha AI connects directly to Pollinations AI's free public endpoint. If it's temporarily rate-limited or unreachable, Alpha AI automatically synthesizes a structured, citation-grounded answer directly from the live fetched sources so you always get real results.
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center pt-1">
+            <div>
+              <label for="temperatureInput" class="flex items-center justify-between text-xs text-slate-400 mb-1">
+                <span>Creativity (Temperature)</span>
+                <span id="temperatureVal" class="text-cyan-300 font-mono">0.4</span>
+              </label>
+              <input id="temperatureInput" type="range" min="0" max="1" step="0.1" value="0.4" class="w-full accent-indigo-500" />
+            </div>
+            <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer pt-4 sm:pt-3">
+              <input id="autoSpeakToggle" type="checkbox" class="rounded bg-obsidian-850 border-slate-600 accent-indigo-500" />
+              <span>Auto-read AI responses aloud</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Optional External API Keys -->
+        <section class="space-y-3 pt-3 border-t border-slate-800">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-cyan-300">Optional Knowledge API Keys</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="youtubeKeyInput" class="block text-xs text-slate-400 mb-1">YouTube Data API v3 Key</label>
+              <input id="youtubeKeyInput" type="password" autocomplete="off" placeholder="Optional (Piped/Embed fallback if blank)" class="w-full px-3 py-2 rounded-xl bg-obsidian-850 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-cyan-500" />
+            </div>
+            <div>
+              <label for="wolframKeyInput" class="block text-xs text-slate-400 mb-1">WolframAlpha AppID</label>
+              <input id="wolframKeyInput" type="password" autocomplete="off" placeholder="Optional (Math.js active by default)" class="w-full px-3 py-2 rounded-xl bg-obsidian-850 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-cyan-500" />
+            </div>
+          </div>
+        </section>
+
+        <!-- System Prompt -->
+        <section class="space-y-2 pt-3 border-t border-slate-800">
+          <label for="systemPromptInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">System Instructions</label>
+          <textarea id="systemPromptInput" rows="3" class="w-full px-3 py-2 rounded-xl bg-obsidian-850 border border-slate-700 text-slate-100 text-xs leading-relaxed focus:outline-none focus:border-indigo-500"></textarea>
+        </section>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-5 py-3.5 border-t border-slate-800 bg-obsidian-950 flex flex-wrap items-center justify-between gap-2">
+        <button id="resetSettingsBtn" class="px-3 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white hover:bg-slate-800 transition">
+          Reset Defaults
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="cancelSettingsBtn" class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white bg-slate-800/70 hover:bg-slate-800 transition">
+            Cancel
+          </button>
+          <button id="saveSettingsBtn" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 transition">
+            Save Settings
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (replaces native confirm()) -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-sm bg-obsidian-900 border border-slate-700 rounded-2xl p-5 shadow-2xl space-y-4">
+      <h3 id="confirmTitle" class="text-base font-semibold text-white">Confirm Action</h3>
+      <p id="confirmMessage" class="text-sm text-slate-300"></p>
+      <div class="flex justify-end gap-2">
+        <button id="confirmCancelBtn" class="px-3.5 py-1.5 rounded-xl text-xs font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 transition">Cancel</button>
+        <button id="confirmOkBtn" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div id="toastInner" class="px-4 py-2 rounded-xl bg-slate-900/95 border border-slate-700 text-xs font-medium text-slate-100 shadow-2xl"></div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // ============================================================
+      // 1. Safe Storage Helpers
+      // ============================================================
+      const STORAGE_KEYS = {
+        settings: 'alpha_ai_settings_v1',
+        chats: 'alpha_ai_chats_v1',
+        activeChat: 'alpha_ai_active_chat_v1',
+        sources: 'alpha_ai_sources_v1'
+      };
+
+      function safeRead(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function safeWrite(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (_) {
+          // Storage unavailable or full
+        }
+      }
+
+      // ============================================================
+      // 2. Default Configuration & State
+      // ============================================================
+      const PROVIDER_PRESETS = {
+        pollinations: {
+          label: 'Free Public Mode',
+          model: 'openai',
+          baseUrl: 'https://text.pollinations.ai/openai',
+          needsKey: false
+        },
+        gemini: {
+          label: 'Gemini API',
+          model: 'gemini-2.5-flash',
+          baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+          needsKey: true
+        },
+        openrouter: {
+          label: 'OpenRouter',
+          model: 'meta-llama/llama-3.3-70b-instruct:free',
+          baseUrl: 'https://openrouter.ai/api/v1',
+          needsKey: true
+        },
+        groq: {
+          label: 'Groq',
+          model: 'llama-3.3-70b-versatile',
+          baseUrl: 'https://api.groq.com/openai/v1',
+          needsKey: true
+        },
+        openai: {
+          label: 'OpenAI',
+          model: 'gpt-4o-mini',
+          baseUrl: 'https://api.openai.com/v1',
+          needsKey: true
+        },
+        custom: {
+          label: 'Custom LLM',
+          model: 'gpt-4o-mini',
+          baseUrl: '',
+          needsKey: true
+        }
+      };
+
+      const DEFAULT_SETTINGS = {
+        provider: 'pollinations',
+        model: 'openai',
+        baseUrl: '',
+        apiKey: '',
+        youtubeKey: '',
+        wolframKey: '',
+        temperature: 0.4,
+        autoSpeak: false,
+        systemPrompt: 'You are Alpha AI, a precise, helpful, and intellectually rigorous assistant developed by Arjun Krishna GS. Always respond in the same language as the user (English or Kannada ಕನ್ನಡ). Use the provided live knowledge context to ground every claim accurately, cite sources by title and link when helpful, format mathematics cleanly in LaTeX ($...$ and $$...$$), and organize code in fenced markdown blocks.'
+      };
+
+      const DEFAULT_SOURCES = {
+        wikipedia: true,
+        books: true,
+        papers: true,
+        youtube: true,
+        web: true,
+        dictmath: true
+      };
+
+      let settings = Object.assign({}, DEFAULT_SETTINGS, safeRead(STORAGE_KEYS.settings, {}));
+      let enabledSources = Object.assign({}, DEFAULT_SOURCES, safeRead(STORAGE_KEYS.sources, {}));
+      let chats = safeRead(STORAGE_KEYS.chats, []);
+      if (!Array.isArray(chats)) chats = [];
+      let activeChatId = safeRead(STORAGE_KEYS.activeChat, null);
+      if (activeChatId && !chats.some(c => c.id === activeChatId)) {
+        activeChatId = chats[0] ? chats[0].id : null;
+      }
+
+      let isGenerating = false;
+      let currentAbortController = null;
+      let speakingMsgId = null;
+      let speechRecognition = null;
+      let isListening = false;
+      let confirmCallback = null;
+
+      // ============================================================
+      // 3. DOM References
+      // ============================================================
+      const $ = id => document.getElementById(id);
+      const sidebar = $('sidebar');
+      const sidebarBackdrop = $('sidebarBackdrop');
+      const chatList = $('chatList');
+      const historySearch = $('historySearch');
+      const chatScroll = $('chatScroll');
+      const welcomeState = $('welcomeState');
+      const messagesList = $('messagesList');
+      const promptInput = $('promptInput');
+      const sendBtn = $('sendBtn');
+      const micBtn = $('micBtn');
+      const statusHint = $('statusHint');
+      const voiceStatus = $('voiceStatus');
+      const providerBadge = $('providerBadge');
+      const settingsModal = $('settingsModal');
+      const confirmModal = $('confirmModal');
+      const toastEl = $('toast');
+      const toastInner = $('toastInner');
+
+      // ============================================================
+      // 4. Utility Functions
+      // ============================================================
+      function uid() {
+        return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let toastTimer = null;
+      function showToast(msg, isError = false) {
+        toastInner.textContent = msg;
+        toastInner.className = 'px-4 py-2 rounded-xl border text-xs font-medium shadow-2xl ' +
+          (isError
+            ? 'bg-rose-950/95 border-rose-500/50 text-rose-100'
+            : 'bg-slate-900/95 border-slate-700 text-slate-100');
+        toastEl.classList.remove('opacity-0', 'translate-y-2');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'translate-y-2');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      function openConfirm(title, message, onConfirm) {
+        $('confirmTitle').textContent = title;
+        $('confirmMessage').textContent = message;
+        confirmCallback = onConfirm;
+        confirmModal.classList.remove('hidden');
+        confirmModal.classList.add('flex');
+      }
+
+      function closeConfirm() {
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+        confirmCallback = null;
+      }
+
+      async function copyText(text, successMsg = 'Copied to clipboard') {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            throw new Error('Fallback');
+          }
+          showToast(successMsg);
+        } catch (_) {
+          try {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(successMsg);
+          } catch (__) {
+            showToast('Could not copy text', true);
+          }
+        }
+      }
+
+      function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+        const ctrl = new AbortController();
+        let timedOut = false;
+        const timer = setTimeout(() => {
+          timedOut = true;
+          ctrl.abort();
+        }, timeoutMs);
+        const userSignal = options.signal;
+        if (userSignal) {
+          if (userSignal.aborted) {
+            clearTimeout(timer);
+            const abortErr = new Error('USER_ABORT');
+            abortErr.name = 'AbortError';
+            return Promise.reject(abortErr);
+          }
+          userSignal.addEventListener('abort', () => ctrl.abort(), { once: true });
+        }
+        return fetch(url, { ...options, signal: ctrl.signal })
+          .catch((err) => {
+            if (timedOut) {
+              const timeoutErr = new Error('Request timed out');
+              timeoutErr.name = 'TimeoutError';
+              throw timeoutErr;
+            }
+            throw err;
+          })
+          .finally(() => clearTimeout(timer));
+      }
+
+
+      const ALPHA_SVG_ICONS = {
+        'arrow-up': '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+        'atom': '<circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/>',
+        'book-a': '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><path d="m8 13 4-7 4 7"/><path d="M9.1 11h5.7"/>',
+        'book-open': '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+        'calculator': '<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
+        'compass': '<path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/>',
+        'copy': '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+        'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+        'external-link': '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+        'eye': '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
+        'file-text': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+        'globe': '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+        'graduation-cap': '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
+        'message-square': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+        'mic': '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/>',
+        'panel-left': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/>',
+        'panel-left-close': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="m16 15-3-3 3-3"/>',
+        'play': '<polygon points="6 3 20 12 6 21 6 3"/>',
+        'play-circle': '<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',
+        'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
+        'rotate-cw': '<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>',
+        'search': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+        'settings': '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+        'sigma': '<path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/>',
+        'sliders-horizontal': '<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',
+        'sparkles': '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/>',
+        'square': '<rect width="18" height="18" x="3" y="3" rx="2"/>',
+        'square-pen': '<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>',
+        'trash-2': '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>',
+        'volume-2': '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+        'volume-x': '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/>',
+        'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
+      };
+
+      function refreshIcons() {
+        document.querySelectorAll('i[data-lucide]').forEach((el) => {
+          const name = el.getAttribute('data-lucide');
+          const paths = ALPHA_SVG_ICONS[name];
+          if (!paths) return;
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          if (el.className) svg.setAttribute('class', el.className);
+          svg.setAttribute('aria-hidden', 'true');
+          svg.innerHTML = paths;
+          el.replaceWith(svg);
+        });
+      }
+
+      // ============================================================
+      // 5. Markdown + LaTeX + Syntax Highlight Renderer
+      // ============================================================
+      let _markedConfigured = false;
+      function simpleMarkdownFallback(text) {
+        let s = escapeHtml(text);
+        s = s.replace(/```([a-zA-Z0-9_+-]*)\n([\s\S]*?)```/g, (_, lang, code) =>
+          `<pre><code class="language-${lang || 'text'}">${code}</code></pre>`
+        );
+        s = s.replace(/^### (.+)$/gm, '<h3>$1</h3>');
+        s = s.replace(/^## (.+)$/gm, '<h2>$1</h2>');
+        s = s.replace(/^# (.+)$/gm, '<h1>$1</h1>');
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+        s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        s = s.replace(/^[-*] (.+)$/gm, '<li>$1</li>');
+        s = s.replace(/(<li>.*<\/li>\n?)+/g, (m) => `<ul>${m}</ul>`);
+        return s.replace(/\n/g, '<br>');
+      }
+
+      function renderMarkdownSafe(markdownText) {
+        const rawText = String(markdownText || '');
+        // Protect LaTeX blocks from marked altering underscores/backslashes
+        const mathTokens = [];
+        let protectedText = rawText
+          .replace(/\$\$([\s\S]+?)\$\$/g, (m) => {
+            const key = `@@MATHBLOCK_${mathTokens.length}@@`;
+            mathTokens.push(m);
+            return key;
+          })
+          .replace(/\\\[([\s\S]+?)\\\]/g, (m) => {
+            const key = `@@MATHBLOCK_${mathTokens.length}@@`;
+            mathTokens.push(m);
+            return key;
+          })
+          .replace(/\\\((.+?)\\\)/g, (m) => {
+            const key = `@@MATHINLINE_${mathTokens.length}@@`;
+            mathTokens.push(m);
+            return key;
+          })
+          .replace(/(^|[^\\$])\$([^\n$]+?)\$(?!\d)/g, (m, pre, body) => {
+            const key = `@@MATHINLINE_${mathTokens.length}@@`;
+            mathTokens.push(`$${body}$`);
+            return `${pre}${key}`;
+          });
+
+        let html;
+        if (window.marked) {
+          if (!_markedConfigured) {
+            try { marked.setOptions({ gfm: true, breaks: true }); } catch (_) {}
+            _markedConfigured = true;
+          }
+          html = marked.parse(protectedText);
+        } else {
+          html = simpleMarkdownFallback(protectedText);
+        }
+        html = html.replace(/@@MATH(?:BLOCK|INLINE)_(\d+)@@/g, (_, idx) => mathTokens[Number(idx)] || '');
+
+        if (window.DOMPurify) {
+          html = DOMPurify.sanitize(html, {
+            ADD_TAGS: ['iframe'],
+            ADD_ATTR: ['allow', 'allowfullscreen', 'frameborder', 'target', 'rel']
+          });
+        }
+        return html;
+      }
+
+      function enhanceCodeAndMath(container) {
+        // Highlight & wrap code blocks with Copy button
+        container.querySelectorAll('pre > code').forEach((codeEl) => {
+          const pre = codeEl.parentElement;
+          if (!pre || pre.parentElement?.classList.contains('alpha-code-wrap')) return;
+          if (window.hljs) {
+            try { hljs.highlightElement(codeEl); } catch (_) {}
+          }
+          const langMatch = (codeEl.className || '').match(/language-([a-zA-Z0-9_+-]+)/);
+          const lang = langMatch ? langMatch[1] : 'code';
+          const wrap = document.createElement('div');
+          wrap.className = 'alpha-code-wrap';
+          const header = document.createElement('div');
+          header.className = 'alpha-code-header';
+          header.innerHTML = `<span>${escapeHtml(lang)}</span>`;
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition text-[11px]';
+          copyBtn.innerHTML = '<span>Copy</span>';
+          copyBtn.addEventListener('click', () => {
+            copyText(codeEl.textContent || '', 'Code copied!');
+            copyBtn.innerHTML = '<span class="text-emerald-300">Copied</span>';
+            setTimeout(() => { copyBtn.innerHTML = '<span>Copy</span>'; }, 1500);
+          });
+          header.appendChild(copyBtn);
+          pre.parentNode.insertBefore(wrap, pre);
+          wrap.appendChild(header);
+          wrap.appendChild(pre);
+        });
+
+        // External links open safely in new tab
+        container.querySelectorAll('a[href]').forEach(a => {
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener noreferrer');
+        });
+
+        // Render KaTeX math
+        if (window.renderMathInElement) {
+          try {
+            renderMathInElement(container, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '$', right: '$', display: false },
+                { left: '\\[', right: '\\]', display: true },
+                { left: '\\(', right: '\\)', display: false }
+              ],
+              throwOnError: false,
+              strict: false
+            });
+          } catch (_) {}
+        }
+      }
+
+      // ============================================================
+      // 6. Query Extraction & Knowledge Router
+      // ============================================================
+      function isKannadaText(text) {
+        return /[\u0C80-\u0CFF]/.test(String(text || ''));
+      }
+
+      function extractTopic(rawPrompt) {
+        let q = String(rawPrompt || '').trim();
+        // Remove common English and Kannada request wrappers so APIs get clean subjects
+        q = q
+          .replace(/\b(please|can you|could you|tell me about|explain|describe|what is|what are|who is|give me|with textbook references|with references|and a youtube lecture|youtube lecture|youtube video|video lecture|step by step|summarize recent research papers on|research papers on|define|meaning of|etymology of|with phonetics,? origin,? and usage examples|in detail|for beginners)\b/gi, ' ')
+          .replace(/(ಬಗ್ಗೆ|ಮಾಹಿತಿ|ನೀಡು|ನೀಡಿ|ತಿಳಿಸು|ತಿಳಿಸಿ|ಹೇಳು|ಹೇಳಿ|ವಿವರಿಸು|ವಿವರಿಸಿ|ಕನ್ನಡದಲ್ಲಿ|ಎಂದರೇನು|ಯಾರು|ಏನು|ದಯವಿಟ್ಟು)/g, ' ')
+          .replace(/[?!.।]+$/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return q.length >= 2 ? q : String(rawPrompt || '').trim().slice(0, 100);
+      }
+
+      function detectMathExpression(rawPrompt) {
+        const text = rawPrompt.trim();
+        // Check quadratic equation pattern: ax^2 + bx + c = 0
+        const quadMatch = text.match(/([+-]?\s*\d*\.?\d*)\s*x\^2\s*([+-]\s*\d*\.?\d*)\s*x\s*([+-]\s*\d*\.?\d*)\s*=\s*0/i);
+        if (quadMatch) {
+          const parseCoef = (s, def) => {
+            const clean = (s || '').replace(/\s+/g, '');
+            if (!clean || clean === '+') return 1;
+            if (clean === '-') return -1;
+            const n = Number(clean);
+            return Number.isFinite(n) ? n : def;
+          };
+          const a = parseCoef(quadMatch[1], 1);
+          const b = parseCoef(quadMatch[2], 0);
+          const c = parseCoef(quadMatch[3], 0);
+          if (a !== 0) {
+            const disc = b * b - 4 * a * c;
+            let rootsText = '';
+            if (disc > 0) {
+              const r1 = (-b + Math.sqrt(disc)) / (2 * a);
+              const r2 = (-b - Math.sqrt(disc)) / (2 * a);
+              rootsText = `x₁ = ${+r1.toFixed(6)}, x₂ = ${+r2.toFixed(6)}`;
+            } else if (disc === 0) {
+              const r = -b / (2 * a);
+              rootsText = `x = ${+r.toFixed(6)} (double root)`;
+            } else {
+              const re = (-b / (2 * a)).toFixed(4);
+              const im = (Math.sqrt(-disc) / (2 * a)).toFixed(4);
+              rootsText = `x = ${re} ± ${im}i`;
+            }
+            return {
+              type: 'quadratic',
+              expr: `${a}x² ${b >= 0 ? '+' : '-'} ${Math.abs(b)}x ${c >= 0 ? '+' : '-'} ${Math.abs(c)} = 0`,
+              result: rootsText,
+              steps: `Discriminant Δ = b² - 4ac = (${b})² - 4(${a})(${c}) = ${disc}. Using x = (-b ± √Δ) / (2a) gives ${rootsText}.`
+            };
+          }
+        }
+
+        // Check evaluate expression or raw math
+        const evalMatch = text.match(/(?:evaluate|calculate|compute|solve)\s+([0-9a-zA-Z+\-*/^().\s]+?)(?:\s*$|[?,])/i);
+        const candidate = evalMatch ? evalMatch[1].trim() : (/^[\d\s+\-*/^().%sqrtincoalgp]+$/i.test(text) && /[\d]/.test(text) && /[+\-*/^()]/.test(text) ? text : null);
+        if (candidate && window.math) {
+          try {
+            const val = math.evaluate(candidate);
+            if (val !== undefined && typeof val !== 'function') {
+              const formatted = math.format(val, { precision: 10 });
+              return {
+                type: 'eval',
+                expr: candidate,
+                result: formatted,
+                steps: `Evaluated directly using Math.js exact parser: ${candidate} = ${formatted}`
+              };
+            }
+          } catch (_) {}
+        }
+        return null;
+      }
+
+      async function fetchWikipediaForLang(topic, lang, badgeLabel, signal) {
+        const sources = [];
+        try {
+          const sumUrl = `https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`;
+          const r = await fetchWithTimeout(sumUrl, { signal }, 6500);
+          if (r.ok) {
+            const d = await r.json();
+            if (d && d.extract && d.type !== 'disambiguation') {
+              sources.push({
+                id: uid(),
+                type: 'wikipedia',
+                badge: badgeLabel,
+                title: d.title,
+                snippet: d.extract.slice(0, 360),
+                url: d.content_urls?.desktop?.page || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(d.title)}`,
+                thumbnail: d.thumbnail?.source || null,
+                meta: d.description || (lang === 'kn' ? 'ಕನ್ನಡ ವಿಕಿಪೀಡಿಯ' : 'Encyclopedia')
+              });
+              return sources;
+            }
+          }
+        } catch (_) {}
+
+        try {
+          const searchUrl = `https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(topic)}&srlimit=2&origin=*&format=json`;
+          const r = await fetchWithTimeout(searchUrl, { signal }, 6500);
+          if (r.ok) {
+            const d = await r.json();
+            const hits = d?.query?.search || [];
+            for (const h of hits.slice(0, 2)) {
+              const cleanSnippet = (h.snippet || '').replace(/<[^>]+>/g, '');
+              sources.push({
+                id: uid(),
+                type: 'wikipedia',
+                badge: badgeLabel,
+                title: h.title,
+                snippet: cleanSnippet,
+                url: `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(h.title.replace(/ /g, '_'))}`,
+                thumbnail: null,
+                meta: lang === 'kn' ? 'ಕನ್ನಡ ವಿಕಿಪೀಡಿಯ' : 'Wikimedia'
+              });
+            }
+          }
+        } catch (_) {}
+        return sources;
+      }
+
+      async function fetchWikipedia(topic, signal) {
+        if (isKannadaText(topic)) {
+          const knHits = await fetchWikipediaForLang(topic, 'kn', 'ಕನ್ನಡ Wikipedia', signal);
+          if (knHits.length) return knHits;
+          // Try shorter keyword fallback on Kannada Wikipedia
+          const shorter = topic.split(/\s+/).slice(0, 2).join(' ');
+          if (shorter && shorter !== topic) {
+            const knRetry = await fetchWikipediaForLang(shorter, 'kn', 'ಕನ್ನಡ Wikipedia', signal);
+            if (knRetry.length) return knRetry;
+          }
+        }
+        return fetchWikipediaForLang(topic, 'en', 'Wikipedia', signal);
+      }
+
+      async function fetchBooks(topic, signal) {
+        const results = [];
+        const tasks = [
+          // Open Library
+          (async () => {
+            try {
+              const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(topic)}&limit=2&fields=title,author_name,first_publish_year,key,cover_i`;
+              const r = await fetchWithTimeout(url, { signal }, 7500);
+              if (!r.ok) return;
+              const d = await r.json();
+              for (const doc of (d.docs || []).slice(0, 2)) {
+                results.push({
+                  id: uid(),
+                  type: 'books',
+                  badge: 'Open Library',
+                  title: doc.title,
+                  snippet: `By ${(doc.author_name || ['Unknown author']).slice(0, 2).join(', ')}${doc.first_publish_year ? ` (${doc.first_publish_year})` : ''}`,
+                  url: `https://openlibrary.org${doc.key || ''}`,
+                  thumbnail: doc.cover_i ? `https://covers.openlibrary.org/b/id/${doc.cover_i}-M.jpg` : null,
+                  meta: doc.first_publish_year ? `Textbook / Book · ${doc.first_publish_year}` : 'Open Library'
+                });
+              }
+            } catch (_) {}
+          })(),
+          // Wikibooks
+          (async () => {
+            try {
+              const url = `https://en.wikibooks.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(topic)}&srlimit=1&origin=*&format=json`;
+              const r = await fetchWithTimeout(url, { signal }, 7000);
+              if (!r.ok) return;
+              const d = await r.json();
+              const hit = d?.query?.search?.[0];
+              if (hit) {
+                results.push({
+                  id: uid(),
+                  type: 'books',
+                  badge: 'Wikibooks',
+                  title: hit.title,
+                  snippet: (hit.snippet || '').replace(/<[^>]+>/g, ''),
+                  url: `https://en.wikibooks.org/wiki/${encodeURIComponent(hit.title.replace(/ /g, '_'))}`,
+                  thumbnail: null,
+                  meta: 'Open-Access Textbook'
+                });
+              }
+            } catch (_) {}
+          })(),
+          // Gutendex (Public Domain)
+          (async () => {
+            try {
+              const url = `https://gutendex.com/books/?search=${encodeURIComponent(topic)}`;
+              const r = await fetchWithTimeout(url, { signal }, 7000);
+              if (!r.ok) return;
+              const d = await r.json();
+              const book = d?.results?.[0];
+              if (book) {
+                const author = book.authors?.[0]?.name || 'Public Domain';
+                const readUrl = book.formats?.['text/html'] || `https://www.gutenberg.org/ebooks/${book.id}`;
+                results.push({
+                  id: uid(),
+                  type: 'books',
+                  badge: 'Gutendex',
+                  title: book.title,
+                  snippet: `Public domain book by ${author}.`,
+                  url: readUrl,
+                  thumbnail: book.formats?.['image/jpeg'] || null,
+                  meta: 'Free Readable Book'
+                });
+              }
+            } catch (_) {}
+          })()
+        ];
+        await Promise.allSettled(tasks);
+        return results.slice(0, 3);
+      }
+
+      async function fetchPapers(topic, signal) {
+        const results = [];
+        // Try arXiv XML API
+        try {
+          const url = `https://export.arxiv.org/api/query?search_query=all:${encodeURIComponent(topic)}&start=0&max_results=2`;
+          const r = await fetchWithTimeout(url, { signal }, 7500);
+          if (r.ok) {
+            const xmlText = await r.text();
+            const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+            const entries = Array.from(doc.querySelectorAll('entry')).slice(0, 2);
+            for (const entry of entries) {
+              const title = (entry.querySelector('title')?.textContent || '').replace(/\s+/g, ' ').trim();
+              const summary = (entry.querySelector('summary')?.textContent || '').replace(/\s+/g, ' ').trim();
+              const idUrl = (entry.querySelector('id')?.textContent || '').trim();
+              const published = (entry.querySelector('published')?.textContent || '').slice(0, 4);
+              const authors = Array.from(entry.querySelectorAll('author name')).slice(0, 2).map(a => a.textContent).join(', ');
+              if (title) {
+                results.push({
+                  id: uid(),
+                  type: 'papers',
+                  badge: 'arXiv',
+                  title,
+                  snippet: summary.slice(0, 240) + (summary.length > 240 ? '…' : ''),
+                  url: idUrl.replace('/abs/', '/pdf/') || idUrl,
+                  meta: `${authors || 'arXiv'}${published ? ` · ${published}` : ''}`
+                });
+              }
+            }
+          }
+        } catch (_) {}
+
+        // Crossref fallback / supplement
+        if (results.length < 2) {
+          try {
+            const url = `https://api.crossref.org/works?query=${encodeURIComponent(topic)}&rows=2`;
+            const r = await fetchWithTimeout(url, { signal }, 7500);
+            if (r.ok) {
+              const d = await r.json();
+              for (const item of (d?.message?.items || []).slice(0, 2 - results.length)) {
+                const title = Array.isArray(item.title) ? item.title[0] : (item.title || 'Academic Paper');
+                const author = item.author?.[0] ? `${item.author[0].given || ''} ${item.author[0].family || ''}`.trim() : 'Peer-reviewed';
+                const year = item.created?.['date-parts']?.[0]?.[0] || '';
+                results.push({
+                  id: uid(),
+                  type: 'papers',
+                  badge: 'Crossref',
+                  title,
+                  snippet: `DOI: ${item.DOI || 'N/A'} — ${item['container-title']?.[0] || 'Scholarly Publication'}`,
+                  url: item.URL || (item.DOI ? `https://doi.org/${item.DOI}` : 'https://search.crossref.org/'),
+                  meta: `${author}${year ? ` · ${year}` : ''}`
+                });
+              }
+            }
+          } catch (_) {}
+        }
+        return results;
+      }
+
+      async function fetchYouTube(topic, signal) {
+        const searchQ = topic + ' lecture explained';
+        // 1. Official YouTube Data API v3 if key provided
+        if (settings.youtubeKey && settings.youtubeKey.trim()) {
+          try {
+            const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=2&q=${encodeURIComponent(searchQ)}&key=${encodeURIComponent(settings.youtubeKey.trim())}`;
+            const r = await fetchWithTimeout(url, { signal }, 7000);
+            if (r.ok) {
+              const d = await r.json();
+              const vids = (d.items || []).map(item => ({
+                id: uid(),
+                type: 'youtube',
+                badge: 'YouTube',
+                title: item.snippet.title,
+                snippet: item.snippet.channelTitle || 'YouTube Lecture',
+                url: `https://www.youtube.com/watch?v=${item.id.videoId}`,
+                videoId: item.id.videoId,
+                thumbnail: item.snippet.thumbnails?.medium?.url || item.snippet.thumbnails?.default?.url || null,
+                meta: item.snippet.channelTitle || 'Video Lecture'
+              }));
+              if (vids.length) return vids;
+            }
+          } catch (_) {}
+        }
+
+        // 2. Public Piped API fallback
+        const pipedHosts = [
+          'https://pipedapi.kavin.rocks',
+          'https://api.piped.private.coffee'
+        ];
+        for (const host of pipedHosts) {
+          try {
+            const url = `${host}/search?q=${encodeURIComponent(searchQ)}&filter=videos`;
+            const r = await fetchWithTimeout(url, { signal }, 5000);
+            if (!r.ok) continue;
+            const d = await r.json();
+            const items = (d.items || []).filter(i => i.url && i.url.includes('/watch?v=')).slice(0, 2);
+            if (items.length) {
+              return items.map(i => {
+                const match = i.url.match(/v=([a-zA-Z0-9_-]{11})/);
+                const vid = match ? match[1] : null;
+                return {
+                  id: uid(),
+                  type: 'youtube',
+                  badge: 'YouTube',
+                  title: i.title || 'YouTube Lecture',
+                  snippet: i.uploaderName || 'Educational Video',
+                  url: `https://www.youtube.com/watch?v=${vid || ''}`,
+                  videoId: vid,
+                  thumbnail: i.thumbnail || null,
+                  meta: i.uploaderName || 'Video Lecture'
+                };
+              });
+            }
+          } catch (_) {}
+        }
+
+        // 3. Guaranteed interactive search-embed fallback (zero CORS error)
+        return [{
+          id: uid(),
+          type: 'youtube',
+          badge: 'YouTube',
+          title: `YouTube Lecture: ${topic}`,
+          snippet: 'Interactive embedded lecture search (click Play to watch inline or open on YouTube).',
+          url: `https://www.youtube.com/results?search_query=${encodeURIComponent(searchQ)}`,
+          embedUrl: `https://www.youtube-nocookie.com/embed?listType=search&list=${encodeURIComponent(searchQ)}`,
+          thumbnail: null,
+          meta: 'Embedded Search Fallback'
+        }];
+      }
+
+      async function fetchDuckDuckGo(topic, signal) {
+        try {
+          const url = `https://api.duckduckgo.com/?q=${encodeURIComponent(topic)}&format=json&no_html=1&skip_disambig=1`;
+          const r = await fetchWithTimeout(url, { signal }, 6500);
+          if (!r.ok) return [];
+          const d = await r.json();
+          const out = [];
+          if (d.AbstractText) {
+            out.push({
+              id: uid(),
+              type: 'web',
+              badge: 'DuckDuckGo',
+              title: d.Heading || topic,
+              snippet: d.AbstractText.slice(0, 260),
+              url: d.AbstractURL || `https://duckduckgo.com/?q=${encodeURIComponent(topic)}`,
+              meta: d.AbstractSource || 'Instant Answer'
+            });
+          } else if (d.RelatedTopics && d.RelatedTopics.length) {
+            const first = d.RelatedTopics.find(t => t.Text && t.FirstURL);
+            if (first) {
+              out.push({
+                id: uid(),
+                type: 'web',
+                badge: 'DuckDuckGo',
+                title: topic,
+                snippet: first.Text.slice(0, 240),
+                url: first.FirstURL,
+                meta: 'Instant Answer'
+              });
+            }
+          }
+          return out;
+        } catch (_) {
+          return [];
+        }
+      }
+
+      async function fetchDictionaryAndMath(rawPrompt, topic, signal) {
+        const results = [];
+        // Math engine
+        const mathRes = detectMathExpression(rawPrompt);
+        if (mathRes) {
+          results.push({
+            id: uid(),
+            type: 'dictmath',
+            badge: 'Math.js',
+            title: `Exact Calculation: ${mathRes.expr}`,
+            snippet: `${mathRes.result} — ${mathRes.steps}`,
+            url: '',
+            meta: 'Exact Math Engine'
+          });
+        }
+
+        // Dictionary lookup if query looks like a single word or definition request
+        const defIntent = /\b(define|definition|meaning|etymology|phonetics|pronunciation)\b/i.test(rawPrompt);
+        const words = topic.split(/\s+/).filter(Boolean);
+        if (defIntent || (words.length === 1 && /^[a-zA-Z-]{3,}$/.test(words[0]))) {
+          const targetWord = (words[0] || '').replace(/[^a-zA-Z-]/g, '').toLowerCase();
+          if (targetWord) {
+            try {
+              const url = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(targetWord)}`;
+              const r = await fetchWithTimeout(url, { signal }, 6000);
+              if (r.ok) {
+                const d = await r.json();
+                const entry = d?.[0];
+                if (entry) {
+                  const phonetic = entry.phonetic || entry.phonetics?.find(p => p.text)?.text || '';
+                  const meaning = entry.meanings?.[0];
+                  const def = meaning?.definitions?.[0]?.definition || '';
+                  const example = meaning?.definitions?.[0]?.example || '';
+                  const origin = entry.origin || '';
+                  results.push({
+                    id: uid(),
+                    type: 'dictmath',
+                    badge: 'Dictionary',
+                    title: `${entry.word} ${phonetic}`.trim(),
+                    snippet: `(${meaning?.partOfSpeech || 'word'}) ${def}${example ? ` Example: "${example}"` : ''}${origin ? ` Origin: ${origin}` : ''}`,
+                    url: `https://en.wiktionary.org/wiki/${encodeURIComponent(targetWord)}`,
+                    meta: 'Free Dictionary API'
+                  });
+                }
+              }
+            } catch (_) {}
+          }
+        }
+        return results;
+      }
+
+      async function gatherKnowledge(rawPrompt, signal, onStatus) {
+        const topic = extractTopic(rawPrompt);
+        const jobs = [];
+        const activeNames = [];
+
+        if (enabledSources.wikipedia) {
+          activeNames.push('Wikipedia');
+          jobs.push(fetchWikipedia(topic, signal));
+        }
+        if (enabledSources.books) {
+          activeNames.push('Books');
+          jobs.push(fetchBooks(topic, signal));
+        }
+        if (enabledSources.papers) {
+          activeNames.push('Papers');
+          jobs.push(fetchPapers(topic, signal));
+        }
+        if (enabledSources.youtube) {
+          activeNames.push('YouTube');
+          jobs.push(fetchYouTube(topic, signal));
+        }
+        if (enabledSources.web) {
+          activeNames.push('Web');
+          jobs.push(fetchDuckDuckGo(topic, signal));
+        }
+        if (enabledSources.dictmath) {
+          activeNames.push('Dict/Math');
+          jobs.push(fetchDictionaryAndMath(rawPrompt, topic, signal));
+        }
+
+        if (!jobs.length) return [];
+        onStatus(`Querying ${activeNames.join(', ')} in parallel…`);
+
+        const settled = await Promise.allSettled(jobs);
+        const merged = [];
+        for (const res of settled) {
+          if (res.status === 'fulfilled' && Array.isArray(res.value)) {
+            merged.push(...res.value);
+          }
+        }
+        return merged;
+      }
+
+      function buildContextPrompt(sources) {
+        if (!sources.length) return '';
+        const lines = sources.map((s, idx) =>
+          `[${idx + 1}] (${s.badge}) ${s.title}${s.url ? ` — ${s.url}` : ''}\n${s.snippet}`
+        );
+        return `\n\n[LIVE KNOWLEDGE CONTEXT — use these verified facts and cite them naturally]\n${lines.join('\n\n')}`;
+      }
+
+      // ============================================================
+      // 7. Universal LLM Caller + Smart Grounded Fallback
+      // ============================================================
+      function buildFallbackSynthesis(userPrompt, sources) {
+        const kn = isKannadaText(userPrompt);
+        if (!sources.length) {
+          return kn
+            ? `**"${userPrompt}"** ಗಾಗಿ ಈ ಕ್ಷಣದಲ್ಲಿ LLM ಸರ್ವರ್ ಅಥವಾ ಲೈವ್ ಮೂಲಗಳನ್ನು ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ **Settings (⚙️)** ನಲ್ಲಿ Google Gemini / Groq / OpenRouter API ಕೀ ಸೇರಿಸಿ.`
+            : `I couldn't reach the LLM endpoint right now, and no live source results were returned for **"${userPrompt}"**. You can retry in a moment or add an API key (Gemini, Groq, OpenRouter, or OpenAI) in **Settings (⚙️)** for direct high-limit access.`;
+        }
+        const sections = [];
+        sections.push(
+          kn
+            ? `**${extractTopic(userPrompt)}** ಕುರಿತು ಲೈವ್ ಮೂಲಗಳಿಂದ ಸಂಗ್ರಹಿಸಿದ ಮಾಹಿತಿ *(ಉಚಿತ LLM ಸೇವೆ ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಧಾನವಾಗಿರುವುದರಿಂದ, ಈ ಉತ್ತರವನ್ನು ಮೇಲಿನ ದೃಢೀಕೃತ ಮೂಲಗಳಿಂದ ನೇರವಾಗಿ ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ)*:`
+            : `Here is a grounded summary assembled directly from live public sources for **${extractTopic(userPrompt)}** *(note: the free public LLM endpoint was temporarily busy, so this answer is synthesized straight from the verified sources above)*:`
+        );
+
+        const wiki = sources.filter(s => s.type === 'wikipedia');
+        if (wiki.length) {
+          sections.push(`### ${kn ? 'ಅವಲೋಕನ' : 'Overview'}\n${wiki.map(w => `${w.snippet} ([${w.title}](${w.url}))`).join('\n\n')}`);
+        }
+        const dictMath = sources.filter(s => s.type === 'dictmath');
+        if (dictMath.length) {
+          sections.push(`### ${kn ? 'ಲೆಕ್ಕಾಚಾರ ಮತ್ತು ಅರ್ಥ' : 'Exact Computation & Definitions'}\n${dictMath.map(d => `- **${d.title}:** ${d.snippet}`).join('\n')}`);
+        }
+        const books = sources.filter(s => s.type === 'books');
+        if (books.length) {
+          sections.push(`### ${kn ? 'ಪಠ್ಯಪುಸ್ತಕ ಮತ್ತು ಪುಸ್ತಕಗಳ ಉಲ್ಲೇಖ' : 'Textbook & Book References'}\n${books.map(b => `- **[${b.title}](${b.url})** (${b.badge}) — ${b.snippet}`).join('\n')}`);
+        }
+        const papers = sources.filter(s => s.type === 'papers');
+        if (papers.length) {
+          sections.push(`### ${kn ? 'ಸಂಶೋಧನಾ ಪ್ರಬಂಧಗಳು' : 'Research Papers'}\n${papers.map(p => `- **[${p.title}](${p.url})** (${p.meta}) — ${p.snippet}`).join('\n')}`);
+        }
+        const yt = sources.filter(s => s.type === 'youtube');
+        if (yt.length) {
+          sections.push(`### ${kn ? 'ವೀಡಿಯೊ ಉಪನ್ಯಾಸಗಳು' : 'Video Lectures'}\n${yt.map(v => `- **[${v.title}](${v.url})** — ${v.snippet}`).join('\n')}`);
+        }
+        const web = sources.filter(s => s.type === 'web');
+        if (web.length) {
+          sections.push(`### ${kn ? 'ಹೆಚ್ಚುವರಿ ವೆಬ್ ಮಾಹಿತಿ' : 'Additional Web Context'}\n${web.map(w => `- **[${w.title}](${w.url})** — ${w.snippet}`).join('\n')}`);
+        }
+        return sections.join('\n\n');
+      }
+
+      async function callLLM(historyMessages, contextBlock, sources, userPrompt, signal) {
+        const provider = settings.provider || 'pollinations';
+        const langInstruction = isKannadaText(userPrompt)
+          ? '\n\nCRITICAL LANGUAGE RULE: The user asked in Kannada (ಕನ್ನಡ). You MUST write your ENTIRE answer clearly and accurately in Kannada script (ಕನ್ನಡ), preserving proper names, equations, and source links.'
+          : '';
+        const sysMsg = (settings.systemPrompt || DEFAULT_SETTINGS.systemPrompt) + langInstruction + contextBlock;
+        const formattedMsgs = [
+          { role: 'system', content: sysMsg },
+          ...historyMessages.slice(-8).map(m => ({ role: m.role, content: m.content }))
+        ];
+        const temp = Number(settings.temperature);
+        const temperature = Number.isFinite(temp) ? temp : 0.4;
+
+        // 1. Google Gemini Native API
+        if (provider === 'gemini') {
+          if (!settings.apiKey) {
+            throw new Error('Please paste your Google Gemini API key in Settings (⚙️).');
+          }
+          const model = settings.model || 'gemini-2.5-flash';
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(settings.apiKey.trim())}`;
+          const contents = historyMessages.slice(-8).map(m => ({
+            role: m.role === 'assistant' ? 'model' : 'user',
+            parts: [{ text: m.content }]
+          }));
+          const r = await fetchWithTimeout(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal,
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: sysMsg }] },
+              contents,
+              generationConfig: { temperature }
+            })
+          }, 25000);
+          if (!r.ok) {
+            const errText = await r.text().catch(() => r.statusText);
+            throw new Error(`Gemini API error (${r.status}): ${errText.slice(0, 180)}`);
+          }
+          const d = await r.json();
+          const out = d?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!out) throw new Error('Gemini returned an empty response.');
+          return out;
+        }
+
+        // 2. OpenAI-Compatible Providers (OpenRouter, Groq, OpenAI, Custom)
+        if (provider !== 'pollinations') {
+          const preset = PROVIDER_PRESETS[provider] || PROVIDER_PRESETS.custom;
+          const base = (settings.baseUrl || preset.baseUrl || '').replace(/\/+$/, '');
+          if (!base) throw new Error('Please enter a Base URL in Settings (⚙️).');
+          if (preset.needsKey && !settings.apiKey) {
+            throw new Error(`Please paste your ${preset.label} API key in Settings (⚙️).`);
+          }
+          const endpoint = base.endsWith('/chat/completions') ? base : `${base}/chat/completions`;
+          const headers = { 'Content-Type': 'application/json' };
+          if (settings.apiKey) headers['Authorization'] = `Bearer ${settings.apiKey.trim()}`;
+          if (provider === 'openrouter') {
+            headers['HTTP-Referer'] = window.location.href || 'https://alpha-ai.local';
+            headers['X-Title'] = 'Alpha AI';
+          }
+          const r = await fetchWithTimeout(endpoint, {
+            method: 'POST',
+            headers,
+            signal,
+            body: JSON.stringify({
+              model: settings.model || preset.model,
+              messages: formattedMsgs,
+              temperature
+            })
+          }, 25000);
+          if (!r.ok) {
+            const errText = await r.text().catch(() => r.statusText);
+            throw new Error(`${preset.label} error (${r.status}): ${errText.slice(0, 180)}`);
+          }
+          const d = await r.json();
+          const out = d?.choices?.[0]?.message?.content;
+          if (!out) throw new Error('Provider returned an empty response.');
+          return out;
+        }
+
+        // 3. Default Free Public Mode (Pollinations AI)
+        try {
+          const r = await fetchWithTimeout('https://text.pollinations.ai/openai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal,
+            body: JSON.stringify({
+              model: settings.model || 'openai',
+              messages: formattedMsgs,
+              temperature
+            })
+          }, 18000);
+          if (r.ok) {
+            const d = await r.json();
+            const out = d?.choices?.[0]?.message?.content;
+            if (out && out.trim()) return out;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError' && signal && signal.aborted) throw err;
+        }
+
+        // Secondary simple GET fallback on Pollinations
+        try {
+          const langPrefix = isKannadaText(userPrompt) ? 'Answer clearly in Kannada script (ಕನ್ನಡ). ' : '';
+          const simplePrompt = `${langPrefix}${userPrompt}${contextBlock ? '\n\nReference facts:\n' + contextBlock.slice(0, 1500) : ''}`;
+          const r = await fetchWithTimeout(`https://gen.pollinations.ai/text/${encodeURIComponent(simplePrompt.slice(0, 2000))}`, { signal }, 14000);
+          if (r.ok) {
+            const txt = await r.text();
+            if (txt && txt.trim() && !txt.trim().startsWith('{')) return txt.trim();
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError' && signal && signal.aborted) throw err;
+        }
+
+        // Graceful grounded fallback so app always works out-of-the-box
+        return buildFallbackSynthesis(userPrompt, sources);
+      }
+
+      // ============================================================
+      // 8. Chat Management & Persistence
+      // ============================================================
+      function saveChats() {
+        safeWrite(STORAGE_KEYS.chats, chats);
+        safeWrite(STORAGE_KEYS.activeChat, activeChatId);
+      }
+
+      function getActiveChat() {
+        return chats.find(c => c.id === activeChatId) || null;
+      }
+
+      function createNewChat() {
+        if (isGenerating && currentAbortController) {
+          currentAbortController.abort();
+        }
+        activeChatId = null;
+        saveChats();
+        renderChatList();
+        renderActiveChat();
+        closeMobileSidebar();
+        promptInput.focus();
+      }
+
+      function ensureActiveChat(firstUserText) {
+        let chat = getActiveChat();
+        if (!chat) {
+          chat = {
+            id: uid(),
+            title: firstUserText.slice(0, 42) + (firstUserText.length > 42 ? '…' : ''),
+            createdAt: Date.now(),
+            updatedAt: Date.now(),
+            messages: []
+          };
+          chats.unshift(chat);
+          activeChatId = chat.id;
+        }
+        return chat;
+      }
+
+      function renderChatList() {
+        const filter = (historySearch.value || '').trim().toLowerCase();
+        const filtered = chats.filter(c => !filter || c.title.toLowerCase().includes(filter));
+        if (!filtered.length) {
+          chatList.innerHTML = `<div class="px-3 py-8 text-center text-xs text-slate-500">${filter ? 'No matching chats' : 'No saved conversations yet'}</div>`;
+          return;
+        }
+        chatList.innerHTML = '';
+        for (const c of filtered) {
+          const isActive = c.id === activeChatId;
+          const row = document.createElement('div');
+          row.className = `group flex items-center gap-2 px-2.5 py-2 rounded-xl cursor-pointer text-xs transition ${
+            isActive
+              ? 'bg-indigo-600/20 text-white border border-indigo-500/35'
+              : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
+          }`;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'flex-1 flex items-center gap-2 text-left min-w-0';
+          btn.innerHTML = `<i data-lucide="message-square" class="w-3.5 h-3.5 shrink-0 ${isActive ? 'text-cyan-400' : 'text-slate-500'}"></i><span class="truncate">${escapeHtml(c.title)}</span>`;
+          btn.addEventListener('click', () => {
+            activeChatId = c.id;
+            saveChats();
+            renderChatList();
+            renderActiveChat();
+            closeMobileSidebar();
+          });
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.title = 'Delete chat';
+          del.className = 'opacity-0 group-hover:opacity-100 p-1 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition shrink-0';
+          del.innerHTML = '<i data-lucide="x" class="w-3 h-3"></i>';
+          del.addEventListener('click', (e) => {
+            e.stopPropagation();
+            chats = chats.filter(x => x.id !== c.id);
+            if (activeChatId === c.id) activeChatId = chats[0]?.id || null;
+            saveChats();
+            renderChatList();
+            renderActiveChat();
+          });
+
+          row.appendChild(btn);
+          row.appendChild(del);
+          chatList.appendChild(row);
+        }
+        refreshIcons();
+      }
+
+      // ============================================================
+      // 9. Source Cards Rendering
+      // ============================================================
+      const SOURCE_STYLES = {
+        wikipedia: { pill: 'bg-sky-500/15 text-sky-300 border-sky-500/30', icon: 'globe' },
+        books: { pill: 'bg-amber-500/15 text-amber-300 border-amber-500/30', icon: 'book-open' },
+        papers: { pill: 'bg-violet-500/15 text-violet-300 border-violet-500/30', icon: 'graduation-cap' },
+        youtube: { pill: 'bg-rose-500/15 text-rose-300 border-rose-500/30', icon: 'play-circle' },
+        web: { pill: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30', icon: 'compass' },
+        dictmath: { pill: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30', icon: 'calculator' }
+      };
+
+      function buildSourcesPanel(sources) {
+        if (!sources || !sources.length) return null;
+        const wrap = document.createElement('div');
+        wrap.className = 'mb-3.5 space-y-2.5';
+
+        const label = document.createElement('div');
+        label.className = 'flex items-center gap-2 text-[11px] font-medium text-slate-400';
+        label.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5 text-cyan-400"></i><span>Verified Live Sources (${sources.length})</span>`;
+        wrap.appendChild(label);
+
+        const nonVideo = sources.filter(s => s.type !== 'youtube');
+        const videos = sources.filter(s => s.type === 'youtube');
+
+        if (nonVideo.length) {
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2';
+          for (const s of nonVideo) {
+            const st = SOURCE_STYLES[s.type] || SOURCE_STYLES.web;
+            const card = document.createElement(s.url ? 'a' : 'div');
+            if (s.url) {
+              card.href = s.url;
+              card.target = '_blank';
+              card.rel = 'noopener noreferrer';
+            }
+            card.className = 'source-card flex flex-col justify-between p-2.5 rounded-xl bg-obsidian-850/90 border border-slate-800 text-left overflow-hidden';
+            card.innerHTML = `
+              <div class="flex items-start gap-2.5">
+                ${s.thumbnail ? `<img src="${escapeHtml(s.thumbnail)}" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0 bg-slate-800" loading="lazy" />` : ''}
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 mb-1">
+                    <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-medium border ${st.pill}">
+                      ${escapeHtml(s.badge)}
+                    </span>
+                  </div>
+                  <div class="text-xs font-semibold text-slate-100 line-clamp-1">${escapeHtml(s.title)}</div>
+                  <p class="text-[11px] text-slate-400 line-clamp-2 mt-0.5 leading-snug">${escapeHtml(s.snippet)}</p>
+                </div>
+              </div>
+              <div class="mt-2 pt-1.5 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-500">
+                <span class="truncate">${escapeHtml(s.meta || s.badge)}</span>
+                ${s.url ? '<i data-lucide="external-link" class="w-3 h-3 shrink-0 ml-1"></i>' : ''}
+              </div>
+            `;
+            grid.appendChild(card);
+          }
+          wrap.appendChild(grid);
+        }
+
+        // Playable YouTube Video Cards
+        if (videos.length) {
+          const vGrid = document.createElement('div');
+          vGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+          for (const v of videos) {
+            const vCard = document.createElement('div');
+            vCard.className = 'source-card rounded-xl bg-obsidian-850/90 border border-slate-800 overflow-hidden';
+            const embedSrc = v.videoId
+              ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.videoId)}`
+              : v.embedUrl;
+
+            const preview = document.createElement('div');
+            preview.className = 'p-2.5 flex items-center gap-3 cursor-pointer hover:bg-slate-800/40 transition';
+            preview.innerHTML = `
+              <div class="relative w-24 h-14 rounded-lg bg-slate-900 border border-slate-700/70 shrink-0 overflow-hidden flex items-center justify-center">
+                ${v.thumbnail ? `<img src="${escapeHtml(v.thumbnail)}" alt="" class="w-full h-full object-cover opacity-80" loading="lazy" />` : '<div class="w-full h-full bg-gradient-to-br from-rose-950 to-slate-900"></div>'}
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="w-8 h-8 rounded-full bg-rose-600/95 text-white flex items-center justify-center shadow-lg">
+                    <i data-lucide="play" class="w-3.5 h-3.5 ml-0.5"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="min-w-0 flex-1">
+                <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-medium border bg-rose-500/15 text-rose-300 border-rose-500/30 mb-1">YouTube</span>
+                <div class="text-xs font-semibold text-slate-100 line-clamp-1">${escapeHtml(v.title)}</div>
+                <div class="text-[11px] text-slate-400 truncate mt-0.5">${escapeHtml(v.snippet || 'Click to play inline')}</div>
+              </div>
+            `;
+
+            const playerSlot = document.createElement('div');
+            playerSlot.className = 'hidden px-2.5 pb-2.5';
+
+            preview.addEventListener('click', () => {
+              if (!embedSrc) {
+                window.open(v.url, '_blank', 'noopener,noreferrer');
+                return;
+              }
+              if (playerSlot.classList.contains('hidden')) {
+                playerSlot.innerHTML = `
+                  <div class="aspect-video w-full rounded-lg overflow-hidden bg-black border border-slate-700/70">
+                    <iframe src="${escapeHtml(embedSrc)}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                  </div>
+                  <div class="mt-1.5 flex justify-end">
+                    <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-rose-300 hover:text-rose-200 underline">Open on YouTube</a>
+                  </div>
+                `;
+                playerSlot.classList.remove('hidden');
+              } else {
+                playerSlot.innerHTML = '';
+                playerSlot.classList.add('hidden');
+              }
+            });
+
+            vCard.appendChild(preview);
+            vCard.appendChild(playerSlot);
+            vGrid.appendChild(vCard);
+          }
+          wrap.appendChild(vGrid);
+        }
+
+        return wrap;
+      }
+
+      // ============================================================
+      // 10. Render Messages
+      // ============================================================
+      function renderActiveChat() {
+        const chat = getActiveChat();
+        if (!chat || !chat.messages.length) {
+          welcomeState.classList.remove('hidden');
+          messagesList.classList.add('hidden');
+          messagesList.innerHTML = '';
+          refreshIcons();
+          return;
+        }
+        welcomeState.classList.add('hidden');
+        messagesList.classList.remove('hidden');
+        messagesList.innerHTML = '';
+
+        for (let i = 0; i < chat.messages.length; i++) {
+          const msg = chat.messages[i];
+          const el = createMessageElement(msg, i === chat.messages.length - 1);
+          messagesList.appendChild(el);
+        }
+        refreshIcons();
+        scrollToBottom();
+      }
+
+      function createMessageElement(msg, isLast) {
+        const wrap = document.createElement('div');
+        if (msg.role === 'user') {
+          wrap.className = 'flex justify-end';
+          wrap.innerHTML = `
+            <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-tr-md bg-gradient-to-br from-indigo-600/90 to-indigo-700/90 text-white px-4 py-3 text-sm leading-relaxed shadow-lg shadow-indigo-950/30 whitespace-pre-wrap">${escapeHtml(msg.content)}</div>
+          `;
+          return wrap;
+        }
+
+        wrap.className = 'flex items-start gap-3';
+        const avatar = document.createElement('div');
+        avatar.className = 'w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 flex items-center justify-center shrink-0 mt-0.5 shadow-md shadow-indigo-500/20';
+        avatar.innerHTML = '<span class="font-bold text-sm text-white">α</span>';
+
+        const body = document.createElement('div');
+        body.className = 'flex-1 min-w-0';
+
+        // Sources panel above answer
+        if (msg.sources && msg.sources.length) {
+          const sPanel = buildSourcesPanel(msg.sources);
+          if (sPanel) body.appendChild(sPanel);
+        }
+
+        // Answer prose card
+        const contentBox = document.createElement('div');
+        contentBox.className = 'alpha-prose rounded-2xl rounded-tl-md bg-obsidian-850/65 border border-slate-800/80 px-4 py-3';
+        contentBox.innerHTML = renderMarkdownSafe(msg.content);
+        enhanceCodeAndMath(contentBox);
+        body.appendChild(contentBox);
+
+        // Action bar
+        const actions = document.createElement('div');
+        actions.className = 'mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400';
+
+        const speakBtn = document.createElement('button');
+        speakBtn.type = 'button';
+        const isSpeakingThis = speakingMsgId === msg.id;
+        speakBtn.className = `inline-flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-slate-800 hover:text-white transition ${isSpeakingThis ? 'text-cyan-300 bg-cyan-500/10' : ''}`;
+        speakBtn.innerHTML = `<i data-lucide="${isSpeakingThis ? 'volume-x' : 'volume-2'}" class="w-3.5 h-3.5"></i><span>${isSpeakingThis ? 'Stop' : 'Read aloud'}</span>`;
+        speakBtn.addEventListener('click', () => toggleSpeak(msg));
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'inline-flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-slate-800 hover:text-white transition';
+        copyBtn.innerHTML = '<i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copy</span>';
+        copyBtn.addEventListener('click', () => copyText(msg.content, 'Answer copied!'));
+
+        actions.appendChild(speakBtn);
+        actions.appendChild(copyBtn);
+
+        if (isLast && !isGenerating) {
+          const regenBtn = document.createElement('button');
+          regenBtn.type = 'button';
+          regenBtn.className = 'inline-flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-slate-800 hover:text-white transition';
+          regenBtn.innerHTML = '<i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i><span>Regenerate</span>';
+          regenBtn.addEventListener('click', regenerateLast);
+          actions.appendChild(regenBtn);
+        }
+
+        if (msg.providerLabel) {
+          const meta = document.createElement('span');
+          meta.className = 'ml-auto text-[10px] text-slate-500';
+          meta.textContent = msg.providerLabel;
+          actions.appendChild(meta);
+        }
+
+        body.appendChild(actions);
+        wrap.appendChild(avatar);
+        wrap.appendChild(body);
+        return wrap;
+      }
+
+      function scrollToBottom() {
+        requestAnimationFrame(() => {
+          chatScroll.scrollTop = chatScroll.scrollHeight;
+        });
+      }
+
+      // ============================================================
+      // 11. Send Message Flow
+      // ============================================================
+      function updateSendButtonState() {
+        if (isGenerating) {
+          sendBtn.innerHTML = '<i data-lucide="square" class="w-3.5 h-3.5 fill-current"></i>';
+          sendBtn.title = 'Stop generation';
+          sendBtn.className = 'w-9 h-9 rounded-xl bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center shadow-lg transition';
+        } else {
+          sendBtn.innerHTML = '<i data-lucide="arrow-up" class="w-4 h-4"></i>';
+          sendBtn.title = 'Send message';
+          sendBtn.className = 'w-9 h-9 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white flex items-center justify-center shadow-lg shadow-indigo-950/50 transition';
+        }
+        refreshIcons();
+      }
+
+      async function handleSend(prefillText = null) {
+        if (isGenerating) {
+          if (currentAbortController) currentAbortController.abort();
+          return;
+        }
+        const text = (prefillText !== null ? prefillText : promptInput.value).trim();
+        if (!text) return;
+
+        promptInput.value = '';
+        autoResizeTextarea();
+
+        const chat = ensureActiveChat(text);
+        chat.messages.push({ id: uid(), role: 'user', content: text, ts: Date.now() });
+        chat.updatedAt = Date.now();
+        saveChats();
+        renderChatList();
+        renderActiveChat();
+
+        isGenerating = true;
+        currentAbortController = new AbortController();
+        updateSendButtonState();
+
+        // Insert live loading row
+        const loadingRow = document.createElement('div');
+        loadingRow.className = 'flex items-start gap-3';
+        loadingRow.innerHTML = `
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
+            <span class="font-bold text-sm text-white">α</span>
+          </div>
+          <div class="flex-1 min-w-0 rounded-2xl rounded-tl-md bg-obsidian-850/65 border border-slate-800/80 px-4 py-3.5 space-y-2">
+            <div class="flex items-center gap-2 text-xs text-cyan-300">
+              <span class="inline-flex gap-1"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 typing-dot"></span><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 typing-dot"></span><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 typing-dot"></span></span>
+              <span id="liveStatusText">Routing query across enabled sources…</span>
+            </div>
+          </div>
+        `;
+        messagesList.classList.remove('hidden');
+        welcomeState.classList.add('hidden');
+        messagesList.appendChild(loadingRow);
+        scrollToBottom();
+
+        const setLiveStatus = msg => {
+          const el = loadingRow.querySelector('#liveStatusText');
+          if (el) el.textContent = msg;
+          statusHint.textContent = msg;
+        };
+
+        let sources = [];
+        try {
+          sources = await gatherKnowledge(text, currentAbortController.signal, setLiveStatus);
+          setLiveStatus(sources.length ? `Synthesizing answer from ${sources.length} live sources…` : 'Generating response…');
+          const contextBlock = buildContextPrompt(sources);
+          const answer = await callLLM(chat.messages, contextBlock, sources, text, currentAbortController.signal);
+          const providerLabel = (PROVIDER_PRESETS[settings.provider]?.label || 'AI') + (settings.model ? ` · ${settings.model}` : '');
+          const assistantMsg = {
+            id: uid(),
+            role: 'assistant',
+            content: answer,
+            sources,
+            providerLabel,
+            ts: Date.now()
+          };
+          chat.messages.push(assistantMsg);
+          chat.updatedAt = Date.now();
+          saveChats();
+          loadingRow.remove();
+          renderActiveChat();
+
+          if (settings.autoSpeak) {
+            toggleSpeak(assistantMsg);
+          }
+        } catch (err) {
+          loadingRow.remove();
+          if (err && err.name === 'AbortError') {
+            showToast('Generation stopped');
+          } else {
+            const msgText = err?.message || 'Request failed. Please check your settings or connection.';
+            const fallback = sources.length
+              ? `> **Note:** ${msgText}\n\n${buildFallbackSynthesis(text, sources)}`
+              : `**Error:** ${msgText}`;
+            chat.messages.push({
+              id: uid(),
+              role: 'assistant',
+              content: fallback,
+              sources,
+              providerLabel: 'Error / Fallback',
+              ts: Date.now()
+            });
+            saveChats();
+            renderActiveChat();
+            showToast(msgText.slice(0, 70), true);
+          }
+        } finally {
+          isGenerating = false;
+          currentAbortController = null;
+          statusHint.textContent = 'Ready · Enter to send, Shift+Enter for new line';
+          updateSendButtonState();
+          renderActiveChat();
+        }
+      }
+
+      function regenerateLast() {
+        const chat = getActiveChat();
+        if (!chat || !chat.messages.length || isGenerating) return;
+        if (chat.messages[chat.messages.length - 1].role === 'assistant') {
+          chat.messages.pop();
+        }
+        const lastUser = chat.messages[chat.messages.length - 1];
+        if (!lastUser || lastUser.role !== 'user') return;
+        chat.messages.pop();
+        saveChats();
+        handleSend(lastUser.content);
+      }
+
+      // ============================================================
+      // 12. Voice Input & Output (Web Speech API)
+      // ============================================================
+      function stripMarkdownForSpeech(md) {
+        return String(md || '')
+          .replace(/```[\s\S]*?```/g, 'Code block omitted.')
+          .replace(/\$\$[\s\S]*?\$\$/g, 'equation')
+          .replace(/\$([^$]+)\$/g, '$1')
+          .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+          .replace(/[#*_>`~]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function toggleSpeak(msg) {
+        if (!('speechSynthesis' in window)) {
+          showToast('Text-to-speech not supported in this browser', true);
+          return;
+        }
+        if (speakingMsgId === msg.id) {
+          window.speechSynthesis.cancel();
+          speakingMsgId = null;
+          renderActiveChat();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const spokenText = stripMarkdownForSpeech(msg.content);
+        const utter = new SpeechSynthesisUtterance(spokenText);
+        if (isKannadaText(spokenText)) {
+          utter.lang = 'kn-IN';
+          const knVoice = (window.speechSynthesis.getVoices() || []).find(v => (v.lang || '').toLowerCase().startsWith('kn'));
+          if (knVoice) utter.voice = knVoice;
+        } else {
+          utter.lang = 'en-IN';
+        }
+        utter.rate = 1.0;
+        speakingMsgId = msg.id;
+        utter.onend = () => {
+          speakingMsgId = null;
+          renderActiveChat();
+        };
+        utter.onerror = () => {
+          speakingMsgId = null;
+          renderActiveChat();
+        };
+        window.speechSynthesis.speak(utter);
+        renderActiveChat();
+      }
+
+      function toggleVoiceInput() {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          showToast('Voice input is not supported in this browser', true);
+          return;
+        }
+        if (isListening && speechRecognition) {
+          speechRecognition.stop();
+          return;
+        }
+        speechRecognition = new SR();
+        speechRecognition.lang = 'en-US';
+        speechRecognition.interimResults = true;
+        speechRecognition.continuous = false;
+
+        let initialVal = promptInput.value ? promptInput.value + ' ' : '';
+
+        speechRecognition.onstart = () => {
+          isListening = true;
+          micBtn.classList.add('mic-active');
+          voiceStatus.classList.remove('hidden');
+        };
+        speechRecognition.onresult = (event) => {
+          let transcript = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            transcript += event.results[i][0].transcript;
+          }
+          promptInput.value = initialVal + transcript;
+          autoResizeTextarea();
+        };
+        speechRecognition.onerror = () => {
+          showToast('Microphone error or permission denied', true);
+        };
+        speechRecognition.onend = () => {
+          isListening = false;
+          micBtn.classList.remove('mic-active');
+          voiceStatus.classList.add('hidden');
+        };
+        speechRecognition.start();
+      }
+
+      // ============================================================
+      // 13. Source Toggle Pills
+      // ============================================================
+      function renderSourcePills() {
+        document.querySelectorAll('.source-pill').forEach(btn => {
+          const key = btn.dataset.source;
+          const active = !!enabledSources[key];
+          btn.className = `source-pill shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition ${
+            active
+              ? 'bg-indigo-500/20 border-indigo-400/50 text-indigo-200 hover:bg-indigo-500/30'
+              : 'bg-obsidian-900 border-slate-800 text-slate-500 hover:text-slate-300 hover:border-slate-700'
+          }`;
+        });
+      }
+
+      document.querySelectorAll('.source-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.source;
+          enabledSources[key] = !enabledSources[key];
+          safeWrite(STORAGE_KEYS.sources, enabledSources);
+          renderSourcePills();
+        });
+      });
+
+      // ============================================================
+      // 14. Settings Modal Logic
+      // ============================================================
+      function updateProviderBadge() {
+        const p = PROVIDER_PRESETS[settings.provider] || PROVIDER_PRESETS.pollinations;
+        const isFree = settings.provider === 'pollinations';
+        providerBadge.className = `hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border whitespace-nowrap ${
+          isFree
+            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+            : 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30'
+        }`;
+        providerBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${isFree ? 'bg-emerald-400' : 'bg-cyan-400'}"></span><span>${escapeHtml(p.label)}</span>`;
+      }
+
+      function syncProviderFields() {
+        const prov = $('providerSelect').value;
+        const preset = PROVIDER_PRESETS[prov] || PROVIDER_PRESETS.pollinations;
+        $('baseUrlWrap').classList.toggle('hidden', prov !== 'custom');
+        $('apiKeyWrap').classList.toggle('hidden', prov === 'pollinations');
+        $('pollinationsNote').classList.toggle('hidden', prov !== 'pollinations');
+        if (!$('modelInput').dataset.userEdited) {
+          $('modelInput').value = preset.model;
+        }
+      }
+
+      function openSettings() {
+        $('providerSelect').value = settings.provider;
+        $('modelInput').value = settings.model;
+        $('modelInput').dataset.userEdited = '1';
+        $('baseUrlInput').value = settings.baseUrl || '';
+        $('apiKeyInput').value = settings.apiKey || '';
+        $('youtubeKeyInput').value = settings.youtubeKey || '';
+        $('wolframKeyInput').value = settings.wolframKey || '';
+        $('temperatureInput').value = settings.temperature;
+        $('temperatureVal').textContent = settings.temperature;
+        $('autoSpeakToggle').checked = !!settings.autoSpeak;
+        $('systemPromptInput').value = settings.systemPrompt || DEFAULT_SETTINGS.systemPrompt;
+        syncProviderFields();
+        settingsModal.classList.remove('hidden');
+        settingsModal.classList.add('flex');
+        refreshIcons();
+      }
+
+      function closeSettings() {
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+      }
+
+      $('providerSelect').addEventListener('change', () => {
+        delete $('modelInput').dataset.userEdited;
+        syncProviderFields();
+      });
+      $('temperatureInput').addEventListener('input', (e) => {
+        $('temperatureVal').textContent = e.target.value;
+      });
+      $('toggleApiKeyVis').addEventListener('click', () => {
+        const inp = $('apiKeyInput');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+      $('saveSettingsBtn').addEventListener('click', () => {
+        settings = {
+          provider: $('providerSelect').value,
+          model: $('modelInput').value.trim() || (PROVIDER_PRESETS[$('providerSelect').value]?.model || 'openai'),
+          baseUrl: $('baseUrlInput').value.trim(),
+          apiKey: $('apiKeyInput').value.trim(),
+          youtubeKey: $('youtubeKeyInput').value.trim(),
+          wolframKey: $('wolframKeyInput').value.trim(),
+          temperature: Number($('temperatureInput').value),
+          autoSpeak: $('autoSpeakToggle').checked,
+          systemPrompt: $('systemPromptInput').value.trim() || DEFAULT_SETTINGS.systemPrompt
+        };
+        safeWrite(STORAGE_KEYS.settings, settings);
+        updateProviderBadge();
+        closeSettings();
+        showToast('Settings saved locally');
+      });
+      $('resetSettingsBtn').addEventListener('click', () => {
+        settings = { ...DEFAULT_SETTINGS };
+        safeWrite(STORAGE_KEYS.settings, settings);
+        openSettings();
+        updateProviderBadge();
+        showToast('Settings reset to defaults');
+      });
+
+      // ============================================================
+      // 15. Sidebar & Export Controls
+      // ============================================================
+      function openMobileSidebar() {
+        sidebar.classList.remove('-translate-x-full');
+        sidebarBackdrop.classList.remove('hidden');
+      }
+      function closeMobileSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        sidebarBackdrop.classList.add('hidden');
+      }
+
+      $('toggleSidebarBtn').addEventListener('click', () => {
+        if (window.innerWidth < 1024) {
+          if (sidebar.classList.contains('-translate-x-full')) openMobileSidebar();
+          else closeMobileSidebar();
+        } else {
+          sidebar.classList.toggle('lg:hidden');
+        }
+      });
+      $('closeSidebarMobile').addEventListener('click', closeMobileSidebar);
+      sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+      $('newChatBtn').addEventListener('click', createNewChat);
+      $('headerNewChatBtn').addEventListener('click', createNewChat);
+      $('settingsBtn').addEventListener('click', openSettings);
+      $('sidebarSettingsBtn').addEventListener('click', openSettings);
+      $('closeSettingsBtn').addEventListener('click', closeSettings);
+      $('cancelSettingsBtn').addEventListener('click', closeSettings);
+      settingsModal.addEventListener('click', (e) => {
+        if (e.target === settingsModal) closeSettings();
+      });
+
+      $('confirmCancelBtn').addEventListener('click', closeConfirm);
+      $('confirmOkBtn').addEventListener('click', () => {
+        const fn = confirmCallback;
+        closeConfirm();
+        if (fn) fn();
+      });
+
+      $('clearAllChatsBtn').addEventListener('click', () => {
+        if (!chats.length) return;
+        openConfirm('Clear All Chats', 'This will permanently delete all saved chat history from this browser.', () => {
+          chats = [];
+          activeChatId = null;
+          saveChats();
+          renderChatList();
+          renderActiveChat();
+          showToast('All chats cleared');
+        });
+      });
+
+      $('exportChatBtn').addEventListener('click', () => {
+        const chat = getActiveChat();
+        if (!chat || !chat.messages.length) {
+          showToast('Nothing to export yet', true);
+          return;
+        }
+        const md = [`# ${chat.title}\n`];
+        for (const m of chat.messages) {
+          md.push(`## ${m.role === 'user' ? 'User' : 'Alpha AI'}\n\n${m.content}\n`);
+          if (m.sources && m.sources.length) {
+            md.push('**Sources:**\n' + m.sources.map(s => `- [${s.title}](${s.url || '#'}) (${s.badge})`).join('\n') + '\n');
+          }
+        }
+        const blob = new Blob([md.join('\n')], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${chat.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'alpha-ai-chat'}.md`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Exported as Markdown');
+      });
+
+      historySearch.addEventListener('input', renderChatList);
+
+      // Starter prompt chips
+      document.querySelectorAll('.starter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = btn.querySelector('p')?.textContent?.trim();
+          if (p) handleSend(p);
+        });
+      });
+
+      // Textarea autosize & Enter submit
+      function autoResizeTextarea() {
+        promptInput.style.height = 'auto';
+        promptInput.style.height = Math.min(promptInput.scrollHeight, 160) + 'px';
+      }
+      promptInput.addEventListener('input', autoResizeTextarea);
+      promptInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          handleSend();
+        }
+      });
+      sendBtn.addEventListener('click', () => handleSend());
+      micBtn.addEventListener('click', toggleVoiceInput);
+
+      // ============================================================
+      // 16. Initialize App
+      // ============================================================
+      updateProviderBadge();
+      renderSourcePills();
+      renderChatList();
+      renderActiveChat();
+      refreshIcons();
+    })();
+  </script>
+</body>
+</html>
